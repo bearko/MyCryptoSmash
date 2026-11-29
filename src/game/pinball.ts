@@ -635,7 +635,7 @@ export class PinballWorld extends World {
       if (this.face.t <= 0) {
         this.face.open = !this.face.open;
         this.face.t = this.face.open ? FACE.open : FACE.every;
-        if (this.face.open) this.say('OPEN WIDE!', 1, 'しゃべる顔の口が開いた');
+        if (this.face.open) this.say('OPEN WIDE!', 1, 'トーキングフェイスの口が開いた');
       }
     }
     // 回転盤：ときどき逆回り
@@ -770,7 +770,7 @@ export class PinballWorld extends World {
           this.show('strobe', 0.8, '#6dffb0', u.x, u.y);
           se('blast', 0.5, 0, 1.3);
         } else {
-          this.say(`UFO ${u.hits} / ${UFO.hits}`, 1, 'ゆれる UFO に当てる');
+          this.say(`UFO ${u.hits} / ${UFO.hits}`, 1, 'UFO に当てる');
           blip(900, 0.12, 'sine', 0.06, 0.6);
         }
       }
@@ -818,7 +818,7 @@ export class PinballWorld extends World {
       grab('crane', CRANE.cup[0]);
       this.use('crane');
       [b.x, b.y] = CRANE.cup;
-      this.say('GRAB!', 2, 'つかむ手：傾けた側の賞へ運ぶ');
+      this.say('GRAB!', 2, 'クレーン：傾けた側の賞へ運ぶ');
       blip(260, 0.2, 'square', 0.06, 1.5);
       return true;
     }
@@ -833,7 +833,7 @@ export class PinballWorld extends World {
     }
     if (on.magnet && this.magToy.cool <= 0 && sp < 1700 && near(MAGNET.x, MAGNET.y, MAGNET.r)) {
       grab('magnet', MAGNET.x, Math.atan2(b.y - MAGNET.y, b.x - MAGNET.x));
-      this.say('MAGNET!', 2, '磁石が球を止めた');
+      this.say('MAGNET!', 2, 'マグネットが球を止めた');
       blip(140, 0.3, 'sawtooth', 0.05, 3);
       return true;
     }
@@ -845,7 +845,7 @@ export class PinballWorld extends World {
       m.y = 40;
       m.vx = rand(-200, 200);
       m.vy = 300;
-      this.say('UPPER PLAYFIELD!', 3, `上の小さな台で ${MINI.time} 秒`);
+      this.say('UPPER PLAYFIELD!', 3, `ミニプレイフィールドで ${MINI.time} 秒`);
       this.show('chase', 0.7, '#c08bff', MINI.x, MINI.y);
       blip(600, 0.3, 'sine', 0.07, 2);
       return true;
@@ -936,7 +936,7 @@ export class PinballWorld extends World {
         p.vx = Math.cos(a) * 2000;
         p.vy = Math.sin(a) * 2000;
         this.launchId += 1;
-        this.say('THROW!', 2, '磁石が投げた');
+        this.say('THROW!', 2, 'マグネットが投げた');
         this.use('magnet');
         this.show('radial', 0.4, '#c08bff', MAGNET.x, MAGNET.y);
       }
@@ -951,7 +951,7 @@ export class PinballWorld extends World {
       p.y = MINI.y + MINI.r + p.r + 4;
       p.vx = rand(-150, 150);
       p.vy = 450;
-      this.say(c.t >= MINI.time ? 'UPPER TIME UP' : 'BACK DOWN', 1, '上の小さな台から戻った');
+      this.say(c.t >= MINI.time ? 'UPPER TIME UP' : 'BACK DOWN', 1, 'ミニプレイフィールドから戻った');
       this.show('radial', 0.4, '#c08bff', MINI.x, MINI.y);
     }
   }
@@ -962,7 +962,7 @@ export class PinballWorld extends World {
     this.show('radial', 0.6, '#ffd23f', x, CRANE.railY);
     if (CRANE_PRIZE[i] === 'GUM') {
       this.gimmick(true, x, CRANE.railY, 6, 'lane', 'crane');
-      this.say('PRIZE: GUM!', 3, 'つかむ手の賞');
+      this.say('PRIZE: GUM!', 3, 'クレーンの賞');
     } else if (CRANE_PRIZE[i] === 'LANE' && this.lanes.length) {
       this.gimmick(true, x, CRANE.railY, 1.5, 'lane', 'crane');
       this.lightNextLane();
@@ -977,7 +977,7 @@ export class PinballWorld extends World {
     } else {
       // レーンやロックがまだない台：かわりに GUM
       this.gimmick(true, x, CRANE.railY, 4, 'lane', 'crane');
-      this.say('PRIZE: GUM!', 3, 'つかむ手の賞');
+      this.say('PRIZE: GUM!', 3, 'クレーンの賞');
     }
     se('chest', 0.5);
   }
@@ -1080,10 +1080,10 @@ export class PinballWorld extends World {
             this.gimmick(true, CAPTIVE.x, CAPTIVE.y - CAPTIVE.len, 10, 'lane', 'captive');
             this.use('captive');
             this.frenzyUntil = Math.max(this.frenzyUntil, this.time + 6);
-            this.say('EARTH JACKPOT!', 3, '捕まった球を 3 回てっぺんへ・6 秒フレンジー');
+            this.say('EARTH JACKPOT!', 3, 'キャプティブボールを 3 回てっぺんへ・6 秒フレンジー');
             this.show('strobe', 1, '#3fd0ff', CAPTIVE.x, CAPTIVE.y);
             se('blast', 0.5, 0, 1.2);
-          } else this.say(`CAPTIVE ${cp.hits} / ${CAPTIVE.hits}`, 2, '捕まった球がてっぺんに届いた');
+          } else this.say(`CAPTIVE ${cp.hits} / ${CAPTIVE.hits}`, 2, 'キャプティブボールがてっぺんに届いた');
         }
       }
       if (cp.off <= 0) { cp.off = 0; cp.v = 0; }
@@ -1353,7 +1353,7 @@ export class PinballWorld extends World {
     this.cannon.fired = this.time;
     this.cannon.flash = 0.4;
     this.quake = Math.max(this.quake, 10);
-    this.say('FIRE!', 2, '大砲：引いた向きではなく、大砲の向きへ');
+    this.say('FIRE!', 2, 'キャノン：引いた向きではなく、キャノンの向きへ');
     this.show('radial', 0.5, '#ff8f2e', CANNON.x, CANNON.y);
     sfx('cannon', { x: CANNON.x / 360 - 1 });
   }
@@ -2152,7 +2152,7 @@ export class PinballWorld extends World {
         if (side >= 0 && this.outlaneCd[side] <= 0) {
           this.outlaneCd[side] = 1.2;
           this.gimmick(main, b.x, b.y, OUTLANE_GUM, 'lane', 'outlane');
-          if (main) this.say('OUTLANE', 0, '外側の通路：なぐさめの GUM');
+          if (main) this.say('OUTLANE', 0, 'アウトレーン：なぐさめの GUM');
         }
       }
       // ボスの城：跳ね橋に 3 回当てると下り、中へ入ると城が崩れてボスに大ダメージ
@@ -2212,7 +2212,7 @@ export class PinballWorld extends World {
         // 大砲：ゆっくり入ると止まって、首を振る
         if (this.toys.cannon && this.cannon.cool <= 0 && Math.hypot(b.vx, b.vy) < 1500 && Math.hypot(b.x - CANNON.x, b.y - CANNON.y) < CANNON.r + 4) {
           this.park('cannon');
-          this.say('CANNON!', 2, '引っぱって離すと、大砲の向きへ撃ち出す');
+          this.say('CANNON!', 2, '引っぱって離すと、キャノンの向きへ撃ち出す');
           blip(220, 0.25, 'square', 0.07, 0.6);
           continue;
         }
@@ -2222,7 +2222,7 @@ export class PinballWorld extends World {
           this.face.t = FACE.every;
           this.face.flash = 0.6;
           this.gimmick(true, b.x, b.y, 6, 'lane', 'face');
-          this.say('BIG MOUTH!', 3, 'しゃべる顔の口に入った');
+          this.say('BIG MOUTH!', 3, 'トーキングフェイスの口に入った');
           this.show('strobe', 0.8, '#ff6ad5', FACE.x, FACE.y);
           b.x = FACE.x; b.y = FACE.mouthY + 26;
           b.vx = rand(-300, 300);

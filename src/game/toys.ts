@@ -23,15 +23,28 @@ export const BIG_TOYS: BigToyId[] = ['hyperloop', 'cannon', 'gacha', 'castle', '
   'crane', 'captive', 'popup', 'mini', 'dino', 'ufo', 'magnet', 'moai'];
 export const TOY_IDS: ToyId[] = [...PART_TOYS, ...BIG_TOYS];
 export const isPartToy = (id: string): id is PartToyId => (PART_TOYS as string[]).includes(id);
+/**
+ * ギミックの名前はピンボールの正式な呼び方にそろえる（ユーザーの指定）。ピンボールに詳しくない人のために、
+ * 説明の欄（ショップの吹き出し・見本・取り付けの札・NEW GIMMICK!・解説モードの ?）に TOY_GLOSS のひとことを添える。
+ * この作品だけの仕掛けは、その仕掛けの呼び名を正式な名前として使う。
+ */
 export const TOY_NAME: Record<ToyId, string> = {
-  sling: '三角のばね', inlane: '内側の通路', outlane: '外側の通路', kickback: '打ち戻し', bumper: '丸いばね', spinner: '回転板',
-  loop: '左右の通路', ramp: 'ワイヤーの坂', lanes: '上の 3 本の道', targets: '倒れる的', lock: '球をためる穴', mystery: 'なぞの穴',
-  multi: '球が増える', jackpot: '大当たり', save: '落ちても戻る', warp: '瞬間移動', booster: '緑の矢印', hole: '渦を巻く穴',
-  star: '浮かぶ星', lights: '小さなライト', zone: '連鎖の最高潮',
-  hyperloop: 'ハイパーループ', cannon: '大砲', gacha: 'ガチャマシン', castle: 'ボスの城',
-  mega13: '13 球マルチボール', face: 'しゃべる顔', disc: '回転盤', hammer: 'ボスの反撃',
-  crane: 'つかむ手', captive: '捕まった球', popup: '出たり引っこむ的', mini: '上の小さな台',
-  dino: '食べて吐く怪物', ufo: 'ゆれる UFO', magnet: '磁石', moai: '倒れる的の壁',
+  sling: 'スリングショット', inlane: 'インレーン', outlane: 'アウトレーン', kickback: 'キックバック', bumper: 'バンパー', spinner: 'スピナー', loop: 'ループ',
+  ramp: 'ランプ', lanes: 'レーン', targets: 'ドロップターゲット', lock: 'ロック', mystery: 'ミステリー', multi: 'マルチボール', jackpot: 'ジャックポット',
+  save: 'ボールセーブ', warp: 'ワープ', booster: 'ブースター', hole: 'ブラックホール', star: 'ゴーストスター', lights: 'ライト', zone: 'ZONE',
+  hyperloop: 'ハイパーループ', cannon: 'キャノン', gacha: 'ガチャマシン', castle: 'キャッスル', mega13: '13 球マルチボール', face: 'トーキングフェイス',
+  disc: 'スピニングディスク', hammer: 'ハンマー', crane: 'クレーン', captive: 'キャプティブボール', popup: 'ポップアップターゲット', mini: 'ミニプレイフィールド',
+  dino: 'モンスター', ufo: 'UFO', magnet: 'マグネット', moai: 'モアイターゲット',
+};
+/** 正式な名前の言いかえ（例：バンパー →「球が跳ねる丸いばね」） */
+export const TOY_GLOSS: Record<ToyId, string> = {
+  sling: '球を横へはじく三角のばね', inlane: '球をフリッパーへ戻す内側の通路', outlane: '球が落ちやすい外側の通路', kickback: 'アウトレーンに落ちた球を打ち戻す', bumper: '球が跳ねる丸いばね',
+  spinner: '球が通るとくるくる回る板', loop: '台の左右をぐるりと回る通路', ramp: '球が駆けあがるワイヤーの坂', lanes: '台の上にある 3 本の道', targets: '当てると倒れる的',
+  lock: '球をためておく穴', mystery: '何が起きるかわからない穴', multi: '球が増える', jackpot: '大当たり', save: '落ちた球が戻ってくる', warp: '別の場所へ飛ばす穴',
+  booster: '球を加速させる矢印', hole: '球を吸いこむ渦', star: '台に浮かぶ星', lights: '球が通ると灯る小さな電球', zone: '連鎖の最高潮', hyperloop: '球がぐるぐる回る光の輪',
+  cannon: '球を撃ち出す大砲', gacha: '球をためて一気に吐き出す機械', castle: '跳ね橋を落とすと入れるボスの城', mega13: '球が 13 個に増える大祭り', face: 'しゃべるピエロの顔',
+  disc: '球を振り回す回転盤', hammer: 'ボスが台を叩く反撃', crane: '球をつかんで運ぶ手', captive: '台に捕まった球', popup: '出たり引っこんだりする的', mini: '上にある小さな台',
+  dino: '球を食べて吐く怪物', ufo: 'ゆれる円盤', magnet: '球を引きよせる磁石', moai: '倒れる的の壁',
 };
 
 /**
@@ -166,10 +179,10 @@ export const TOY_PRICE: Record<ToyId, number> = {
 export const TOY_SHORT: Record<ToyId, string> = {
   sling: 'フリッパーの上の三角。当たると横へ強くはじく',
   inlane: 'フリッパーへ戻る安全な道。通ると光って GUM',
-  outlane: 'いちばん外の道。落ちやすくなるが、通るとなぐさめの GUM。打ち戻しに要る',
-  kickback: '外側の通路に落ちた球を上へ打ち戻す',
-  bumper: '左右 3 つずつの丸いばね。当たるたびに強くはじいて GUM',
-  spinner: '左右の通路の板。くるくる回るたびに GUM',
+  outlane: 'いちばん外の道。落ちやすくなるが、通るとなぐさめの GUM。キックバックに要る',
+  kickback: 'アウトレーンに落ちた球を上へ打ち戻す',
+  bumper: '左右 3 つずつのバンパー。当たるたびに強くはじいて GUM',
+  spinner: 'ループの板。くるくる回るたびに GUM',
   loop: '左を上がって右へ下りる一周の道。通すと GUM とレーン',
   ramp: '台の上を通る 2 本の坂。続けて通すほど GUM',
   lanes: '上の G・U・M。全部点けると大当たりと GUM の倍率',

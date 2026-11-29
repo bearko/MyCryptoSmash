@@ -340,6 +340,9 @@ html[data-clown='0'] .sh-clown img { filter: grayscale(0.6) brightness(0.8) drop
 .tip-h img { width: 38px; height: 38px; flex: none; image-rendering: pixelated; filter: drop-shadow(2px 2px 0 rgba(11, 10, 16, 0.35)); }
 .tip-h > div { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .tip-h b { font: 400 var(--k-t-m) / 1.25 var(--k-display); color: var(--k-ink); }
+/* 正式な名前の下の言いかえ（ピンボールに詳しくない人のため。ユーザーの指定） */
+.tip-gloss { font: var(--k-t-s) / 1.3 var(--k-body); color: var(--k-ink); opacity: 0.75; }
+.tp-head h3 small { display: block; margin-top: 2px; font: var(--k-t-s) / 1.25 var(--k-body); opacity: 0.8; }
 .tip-st { font-size: var(--k-t-s); letter-spacing: -0.05em; -webkit-text-stroke: 2.5px var(--k-ink); paint-order: stroke fill; }
 .tip-st small { margin-left: 6px; font-size: var(--k-t-s); letter-spacing: 0; color: rgba(11, 10, 16, 0.7); -webkit-text-stroke: 0; }
 .tip-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 6px; }

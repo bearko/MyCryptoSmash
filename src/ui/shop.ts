@@ -20,7 +20,7 @@ import { SLOTS_CAP, slotsOf, priceOf, totalsOf } from '../game/mods';
 import { FAMILY_INFO, KIND_TAG, extDef, extName, extText } from '../game/exts';
 import { RARITY_NAME as STACK_RARITY, buyExt, gaugeOf, ptsOf, rarityOfPts, sellExt, sellPrice, stackPreview, type BuyResult } from '../game/stack';
 import { abilityPower, resolveAbility } from '../game/abilities';
-import { TOY_NAME, TOY_PRICE, buyToy, clownArt, clownOf, restockToys, toysUnlocked, type ToyId } from '../game/toys';
+import { TOY_GLOSS, TOY_NAME, TOY_PRICE, buyToy, clownArt, clownOf, restockToys, toysUnlocked, type ToyId } from '../game/toys';
 import { EXT_SLOT_PRICE, HERO_SLOT_PRICE, MALLET_MAX, QUOTA_PLAYS, SLOTS_MAX, buyMallet, buySlot, malletLv, malletPoints, malletPts, malletPrice, payReroll, quotaStatus, rerollPrice, tutorialState } from '../game/quota';
 import { FINAL_FLOORS } from '../game/final';
 import { FAMILY_NAME, buyCapsule, capsulePool, capsulePrice, famOdds, restockCapsules, type Capsule } from '../game/gacha';
@@ -266,7 +266,7 @@ export function initShop(page: HTMLElement, save: Save, hooks: ShopHooks): Shop 
     }
     if (kind === 't') {
       const id = arg as ToyId;
-      return `<div class="tip-h"><b>${esc(TOY_NAME[id])}</b></div><div class="tip-foot"><em>${EMBI}${fmt(Math.max(1, TOY_PRICE[id] - disc))}</em>${go('見る', true)}</div>`;
+      return `<div class="tip-h"><div><b>${esc(TOY_NAME[id])}</b><small class="tip-gloss">${esc(TOY_GLOSS[id])}</small></div></div><div class="tip-foot"><em>${EMBI}${fmt(Math.max(1, TOY_PRICE[id] - disc))}</em>${go('見る', true)}</div>`;
     }
     if (kind === 'e') {
       const id = save.shop[Number(arg)];

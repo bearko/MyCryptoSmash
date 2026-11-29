@@ -4,7 +4,7 @@
 
 import './reward.css';
 import { sfx } from '../core/audio';
-import { TOY_NAME, TOY_SHORT, type ToyId } from '../game/toys';
+import { TOY_GLOSS, TOY_NAME, TOY_SHORT, type ToyId } from '../game/toys';
 import { toyThumbImg } from './toy-thumb';
 
 const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] as string);
@@ -18,7 +18,7 @@ export function showInstallCap(root: HTMLElement, id: string): void {
   el.className = 'inst-cap';
   el.setAttribute('role', 'status');
   el.dataset.sfx = 'none';
-  el.innerHTML = `<i class="ic-art">${toyThumbImg(id as ToyId)}</i><div class="ic-t"><b>${esc(name)}</b><p>${esc(TOY_SHORT[id as ToyId] ?? '')}</p></div>`;
+  el.innerHTML = `<i class="ic-art">${toyThumbImg(id as ToyId)}</i><div class="ic-t"><b>${esc(name)}<small>${esc(TOY_GLOSS[id as ToyId] ?? '')}</small></b><p>${esc(TOY_SHORT[id as ToyId] ?? '')}</p></div>`;
   root.append(el);
   sfx('shimmer', { vol: 0.8 });
   let gone = false;

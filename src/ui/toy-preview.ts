@@ -8,7 +8,7 @@ import { sfx } from '../core/audio';
 import { shake } from './kit';
 import { fmt } from '../core/util';
 import { PARTS } from '../game/parts';
-import { TOY_NAME, TOY_SHORT, type ToyId } from '../game/toys';
+import { TOY_GLOSS, TOY_NAME, TOY_SHORT, type ToyId } from '../game/toys';
 import { startPartView } from './part-view';
 import { toyThumbImg } from './toy-thumb';
 
@@ -34,7 +34,7 @@ export function openToyPreview(host: HTMLElement, save: Save, id: ToyId, o: ToyP
     <div class="tp-card">
       <header class="tp-head">
         ${toyThumbImg(id, save)}
-        <h3>${esc(TOY_NAME[id] ?? id)}</h3>
+        <h3>${esc(TOY_NAME[id] ?? id)}<small>${esc(TOY_GLOSS[id] ?? '')}</small></h3>
         <button class="tp-help" data-act="help" data-sfx="none" aria-label="説明"></button>
         <button class="tp-x" data-act="close" data-sfx="none" aria-label="閉じる"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg></button>
       </header>

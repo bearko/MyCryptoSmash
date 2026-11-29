@@ -7,7 +7,7 @@
 
 import './reward.css';
 import { buzz, music, sfx } from '../core/audio';
-import { CLOWN_NAME, TOY_NAME, clownArt, type ToyId } from '../game/toys';
+import { CLOWN_NAME, TOY_GLOSS, TOY_NAME, clownArt, type ToyId } from '../game/toys';
 import { clownLine } from '../game/clown-lines';
 import { startTalk, talkHtml } from './talk';
 import { toyThumbImg } from './toy-thumb';
@@ -53,6 +53,7 @@ export function showToyGet(root: HTMLElement, id: ToyId, from: number, to: numbe
       <p class="tg-kick">NEW GIMMICK!</p>
       <div class="tg-art">${toyThumbImg(id)}</div>
       <h2>${TOY_NAME[id]}</h2>
+      <p class="tg-gloss">${TOY_GLOSS[id]}</p>
       ${talkHtml(from, clownLine('gimmick', from, { name }))}`);
   root.append(el);
   startTalk(el, 700);

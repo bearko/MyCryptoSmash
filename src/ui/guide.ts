@@ -252,5 +252,5 @@ function info(p: Part, w: PinballWorld): string {
   const tip = `${p.what}${names.length ? `\n\n改造：${names.join('・')}${m.limited.length > have.length ? `・Limited ${m.limited.length - have.length} 種（未入手）` : ''}` : ''}`;
   const stat = p.stat ? `<span class="k-tag k-tag--en" data-tone="ink">${esc(p.stat(w.st))}</span>` : '';
   const mods = total ? `<span class="k-tag" data-tone="curse" aria-label="付けられる改造 ${total} 種"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M21 6.5a5 5 0 0 1-6.6 4.7L6 19.6 3.4 17l8.4-8.4A5 5 0 0 1 17.5 2l-3 3 1 2.5 2.5 1 3-3z"/></svg><b>${total}</b></span>` : '';
-  return `<h3>${esc(p.name)}${more || names.length ? help(tip, `${p.name}（${p.call}）`) : ''}</h3><p class="guide-what">${esc(first)}</p>${stat || mods ? `<div class="guide-tags">${stat}${mods}</div>` : ''}`;
+  return `<h3>${esc(p.name)}${more || names.length ? help(tip, `${p.name}（${p.gloss}）`) : ''}</h3><p class="guide-what">${esc(first)}</p>${stat || mods ? `<div class="guide-tags">${stat}${mods}</div>` : ''}`;
 }

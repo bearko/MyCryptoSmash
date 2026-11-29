@@ -124,6 +124,9 @@ html.calm .tg-rays, html.calm .tg-art::before, html.calm .tg-evo::before { anima
 .ic-art { position: relative; width: 58px; height: 58px; display: grid; place-items: center; background: var(--k-ink); clip-path: polygon(50% 0, 61% 14%, 79% 9%, 82% 27%, 98% 35%, 88% 50%, 98% 65%, 82% 73%, 79% 91%, 61% 86%, 50% 100%, 39% 86%, 21% 91%, 18% 73%, 2% 65%, 12% 50%, 2% 35%, 18% 27%, 21% 9%, 39% 14%); }
 .ic-art img { width: 54px; height: 54px; }
 .ic-t b { display: block; font: 400 var(--k-t-l) / 1.2 var(--k-display); }
+.ic-t b small { display: block; font: var(--k-t-s) / 1.3 var(--k-body); opacity: 0.8; }
+/* NEW GIMMICK! の名前の下の言いかえ */
+.tg-gloss { margin: 4px 0 0; font: var(--k-t-s) / 1.3 var(--k-body); color: var(--k-bone); text-align: center; text-shadow: 1px 1px 0 var(--k-ink), -1px 1px 0 var(--k-ink), 1px -1px 0 var(--k-ink), -1px -1px 0 var(--k-ink); }
 .ic-t p { margin: 2px 0 0; font: 400 var(--k-t-s) / 1.45 var(--k-body); }
 html.calm .inst-cap { animation: k-fade 200ms ease-out both; }
 html.calm .inst-cap.out { animation: k-fade 200ms ease-in reverse both; }

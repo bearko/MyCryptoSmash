@@ -32,9 +32,9 @@ export function scoreBoosts(save: Save, ps: PlayStats, c: ScoreCtx): ScoreBoosts
   // 出どころごと（同じ出どころの改造は足し合わせて 1 行）
   const ROW: { key: 'bumperGum' | 'slingGum' | 'spinGum' | 'lightPay'; src: GumSrc; label: string }[] = [
     { key: 'bumperGum', src: 'bumper', label: 'バンパー' },
-    { key: 'slingGum', src: 'sling', label: '三角のばね' },
+    { key: 'slingGum', src: 'sling', label: 'スリングショット' },
     { key: 'spinGum', src: 'spin', label: 'スピナー' },
-    { key: 'lightPay', src: 'light', label: '通り道のライト' },
+    { key: 'lightPay', src: 'light', label: 'ライト' },
   ];
   for (const r of ROW) {
     const items: { name: string; img: string }[] = [];

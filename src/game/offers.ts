@@ -35,7 +35,7 @@ export interface RuleDef { id: RuleId; name: string; text: string }
 export const RULES: RuleDef[] = [
   { id: 'shortFlip', name: 'SHORT FLIPPERS', text: '下のフリッパーが短い' },
   { id: 'steep', name: 'STEEP TABLE', text: '坂が急（球が速く落ちる）' },
-  { id: 'dark', name: 'BLACKOUT', text: '通り道のライトが消えて、ごほうびが出ない' },
+  { id: 'dark', name: 'BLACKOUT', text: 'ライトが消えて、ごほうびが出ない' },
   { id: 'reverse', name: 'REVERSE', text: '傾けると、反対へ曲がる' },
   { id: 'quick', name: 'QUICK BOSS', text: 'ボスが速く動く' },
 ];
