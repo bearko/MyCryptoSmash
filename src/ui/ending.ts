@@ -10,7 +10,7 @@ import type { Save } from '../core/save';
 import { fmt } from '../core/util';
 import { fillLine, normalLine } from '../game/clown-lines';
 import { FINAL_FLOORS, FINAL_TIME } from '../game/final';
-import { FINAL_TRIES } from '../game/quota';
+import { FINAL_TRIES, JOKER_TIER } from '../game/quota';
 import { CLOWN_NAME, clownArt } from '../game/toys';
 import { STORY_SCENES, machine } from './intro';
 import { tag } from './kit';
@@ -30,10 +30,49 @@ const SCENES: Record<string, string> = {
   later: `<i class="sky-stars"></i><div class="shopfront lit"><div class="sign"><b>G</b><b>A</b><b>M</b><b>E</b></div><div class="door open"><i></i></div></div>
     <div class="crowd"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="road"></div>`,
   record: `<i class="rays"></i>${joker}`,
+  // ジョーカーに戻る場面：暗い部屋で台が目をさます（看板の切れていた R と K の管が明滅して灯る。main.css の .relit）
+  revive: `<i class="rm-floor"></i><i class="rm-halo"></i>${machine('golden relit')}<i class="dust"></i>`,
   // 通常のエンディング：開いた扉と古ぼけた台（夜の路地は導入の street を暗くして使う）
   ndoor: `<div class="idoor"><i></i></div>${machine()}<i class="dust"></i>`,
 };
 const clownAt = (tier: number): string => `<div class="float-clown"><img src="${clownArt(tier)}" alt=""></div>`;
+
+/**
+ * ピエロがジョーカーに戻った（ギミックを買って姿が 4 になった）：タップで送る場面（ユーザーの指定）。
+ * 最後の仕掛けで台が身ぶるい → 看板の切れていた管が灯る → 名乗る → 最後のショーの予告。2 回目からは SKIP を出す
+ */
+export function openRevival(root: HTMLElement, save: Save, done: () => void): void {
+  const seen = (save.revivals ?? 0) > 0;
+  save.revivals = (save.revivals ?? 0) + 1;
+  const beats: Beat[] = [
+    { sc: 'rtable', text: '最後の仕掛けがはまった瞬間、Crazy Joker が大きく身ぶるいした。', fx: 'clown' },
+    { sc: 'revive', text: '切れていた看板の管に、光が戻っていく。――CRAZY JOKER。', fx: 'clown' },
+    { sc: 'jtable', who: 'ジョーカー', text: '……長い夢を見ていた。俺はジョーカー。Crazy Joker の看板の道化だ。', fx: 'cheer' },
+    save.endless
+      ? { sc: 'jtable', who: 'ジョーカー', text: 'ありがとうよ、{name}。……さあ、終わらないショーの続きだ。' }
+      : { sc: 'jtable', who: 'ジョーカー', text: 'ありがとうよ、{name}。……ノルマを納めきったら、最後のショーだ。' },
+  ];
+  // 1 枚目：看板の R と K がまだ切れた台と、上がる前のアルルカン
+  const scenes = { ...SCENES, rtable: `<i class="rm-floor"></i><i class="rm-halo"></i>${machine()}<i class="dust"></i>${clownAt(JOKER_TIER - 1)}` };
+  openStory(root, { cls: 'revival', scenes, beats, fill: (t) => fillLine(t, { name: save.name }), lastLabel: '台へ', skip: seen, done: () => done() });
+}
+
+/**
+ * 最後の決断（ユーザーの指定）：ジョーカーでノルマ 10 を納めた。扉はもう開けられるが、化け物を倒さなければ台はまた呪われる。
+ * 'final'（最後のショーへ）か 'leave'（扉を出る）を done に渡す
+ */
+export function openFinalChoice(root: HTMLElement, save: Save, done: (choice: 'final' | 'leave') => void): void {
+  const beats: Beat[] = [
+    { sc: 'jtable', who: 'ジョーカー', text: '……{name}。ノルマは全部納めた。扉はもう、開けられる。', fx: 'clown' },
+    { sc: 'jtable', who: 'ジョーカー', text: 'だが、呪いが呼んだ化け物どもを倒さなきゃ、Crazy Joker はまた呪われて、だれにも遊ばれずに朽ちていく。' },
+    { sc: 'jtable', who: 'ジョーカー', text: '出ていくか、残って最後のショーに挑むか。……おまえが決めろ、相棒。' },
+  ];
+  openStory(root, {
+    cls: 'finale', scenes: SCENES, beats, fill: (t) => fillLine(t, { name: save.name }), lastLabel: '',
+    choices: [{ label: '最後のショーへ', value: 'final', go: true }, { label: '扉を出る', value: 'leave' }],
+    done: (c) => done(c === 'leave' ? 'leave' : 'final'),
+  });
+}
 
 /** ラストステージの始まり：ジョーカーが最後のショーを告げる */
 export function openFinalIntro(root: HTMLElement, save: Save, done: () => void): void {
@@ -82,7 +121,7 @@ export function openEnding(root: HTMLElement, save: Save, done: () => void): voi
 export function openNormalEnding(root: HTMLElement, save: Save, done: () => void): void {
   const offMusic = music.override('ending');
   const r = save.clearRecord ?? { name: save.name, plays: save.quota.plays, bestGum: save.quota.bestGum, tier: 0 };
-  const tier = Math.max(0, Math.min(3, r.tier));
+  const tier = Math.max(0, Math.min(4, r.tier));
   const who = CLOWN_NAME[tier];
   // 記録：数字の半券。持っていけるもの（スキルツリー・使い残したエンブレム）は札で。ヒントはピエロのセリフが言う
   const record = `<div class="ending-rec normal">

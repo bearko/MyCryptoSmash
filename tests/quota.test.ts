@@ -4,7 +4,7 @@ import { RARITY_PTS } from '../src/game/stack';
 import { freshSave, loadSave, migrateParts, type Save } from '../src/core/save';
 import { PART_TOYS, TUTORIAL_PARTS, buyToy, clownOf, restockToys, rollToyShop, toysUnlocked } from '../src/game/toys';
 import {
-  EXT_SLOTS_START, HERO_SLOTS_START, QUOTAS, QUOTA_PLAYS, SLOTS_MAX, buySlot, canPlay, deliver, extPrice, extSell, limitedCards,
+  EXT_SLOTS_START, HERO_SLOTS_START, JOKER_TIER, QUOTAS, QUOTA_PLAYS, SLOTS_MAX, buySlot, canPlay, deliver, extPrice, finalReady, leaveBeforeFinal, extSell, limitedCards,
   TUTORIAL_QUOTA, payReroll, skipTutorial, quotaAmount, quotaEmblems, quotaReward, quotaStatus, rerollCost, resetChallenge, startPlay, tutorialState,
 } from '../src/game/quota';
 
@@ -355,5 +355,20 @@ describe('チュートリアル（ノルマ 0）', () => {
     expect(t.quota.guide).toBe(true);
     expect(t.toys).toEqual([]);
     expect(typeof loadSave).toBe('function');
+  });
+});
+
+describe('最後の決断', () => {
+  it('扉を出ると、ラストステージには行かず、ジョーカーのまま通常のエンディングへ（Limited は選ばない）', () => {
+    const s = fresh();
+    s.name = 'ベアコ';
+    Object.assign(s.quota, { n: 11, final: true, finalPlayed: 0, finalAsk: true, picks: 2, plays: 30, bestGum: 999 });
+    expect(finalReady(10, JOKER_TIER, false)).toBe(true);
+    leaveBeforeFinal(s);
+    expect(s.quota.final).toBe(false);
+    expect(s.quota.finalAsk).toBe(false);
+    expect(s.quota.picks).toBe(0);
+    expect(s.pendingNormal).toBe(true);
+    expect(s.clearRecord).toEqual({ name: 'ベアコ', plays: 30, bestGum: 999, tier: JOKER_TIER });
   });
 });

@@ -38,7 +38,7 @@ export function reviewData(): unknown {
       { id: 'title', title: '（使っていない）', when: 'どこからも呼ばれていない', lines: FINAL_LINES.title },
       { id: 'rewind', title: '夜が巻き戻ったあと（コモン）', when: 'GAME OVER の「もう一度」のあと、はじめて台を見せたとき。ピエロはプレイヤーを忘れていて、名前だけ覚えている', lines: REWIND_LINES },
     ],
-    normal: (['door', 'hint'] as const).map((sc) => ({ id: sc, title: sc === 'door' ? '通常のエンディング：扉を開ける' : '通常のエンディング：次へのヒント', when: 'ジョーカーでないままノルマ 10 を納めたとき（姿 0〜3）', tiers: NORMAL_END.map((t) => t[sc]) })),
+    normal: (['door', 'hint'] as const).map((sc) => ({ id: sc, title: sc === 'door' ? '通常のエンディング：扉を開ける' : '通常のエンディング：次へのヒント', when: 'ジョーカーでないままノルマ 10 を納めたとき（姿 0〜3）と、ジョーカーが最後の決断で「扉を出る」を選んだとき（姿 4）', tiers: NORMAL_END.map((t) => t[sc]) })),
     intro: INTRO_BEATS.map((b) => ({ sc: b.sc, who: b.who ?? '', text: b.text })),
   };
 }

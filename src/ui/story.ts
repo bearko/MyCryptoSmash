@@ -41,7 +41,12 @@ export interface StoryOpts {
   lastLabel: string;
   /** スキップのボタンを出す */
   skip?: boolean;
-  done(): void;
+  /**
+   * 最後の場面で選ばせる（ボタンを並べる。go は黄の主ボタン：画面に 1 つ）。
+   * あれば lastLabel のボタンの代わりに出し、選んだ value を done に渡す
+   */
+  choices?: { label: string; value: string; go?: boolean }[];
+  done(choice?: string): void;
 }
 
 /** 導入の暗い部屋（intro.ts の BEAM）：扉の開き（0 開いている 〜 1 閉じた）に合わせた光の切り抜き：開いている所は [a, 1]（右の端へ細くなる） */
@@ -175,22 +180,28 @@ export function openStory(root: HTMLElement, o: StoryOpts): HTMLElement {
     }
     if (b.extra) askEl.innerHTML = b.extra;
     if (last) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'st-go k-btn k-btn--go k-btn--wide k-btn--big';
-      btn.dataset.sfx = 'confirm';
-      btn.innerHTML = '<span></span>';
-      (btn.firstElementChild as HTMLElement).textContent = o.lastLabel;
-      btn.addEventListener('click', (e) => { e.stopPropagation(); close(); });
-      askEl.append(btn);
+      const list = o.choices ?? [{ label: o.lastLabel, value: '', go: true }];
+      const row = document.createElement('div');
+      row.className = list.length > 1 ? 'st-choices' : 'st-one';
+      for (const c of list) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `st-go k-btn ${c.go ? 'k-btn--go' : 'k-btn--sub'} k-btn--wide k-btn--big`;
+        btn.dataset.sfx = c.go ? 'confirm' : 'cancel';
+        btn.innerHTML = '<span></span>';
+        (btn.firstElementChild as HTMLElement).textContent = c.label;
+        btn.addEventListener('click', (e) => { e.stopPropagation(); close(c.value); });
+        row.append(btn);
+      }
+      askEl.append(row);
     }
   };
-  const close = (): void => {
+  const close = (choice?: string): void => {
     if (closing) return;
     closing = true;
     unlockAudio();
     // 終わり：紙がめくれるワイプの裏で消える
-    void wipe('page', () => { el.remove(); o.done(); });
+    void wipe('page', () => { el.remove(); o.done(choice); });
   };
   el.addEventListener('click', () => {
     unlockAudio();

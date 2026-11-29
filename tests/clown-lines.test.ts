@@ -18,14 +18,15 @@ describe('ピエロのセリフ', () => {
       }
     }
   });
-  it('通常のエンディング：ジョーカーより前の姿（0〜3）ごとに、扉を開けるセリフと「台を完成させれば……」のヒントが 3 つ以上', () => {
-    expect(NORMAL_END.length).toBe(CLOWN_NAME.length - 1);
+  it('通常のエンディング：姿（0〜3、最後の決断で扉を出たジョーカー 4）ごとに、扉を開けるセリフと次へのヒントが 3 つ以上', () => {
+    expect(NORMAL_END.length).toBe(CLOWN_NAME.length);
     for (const t of NORMAL_END) for (const sc of ['door', 'hint'] as const) {
       expect(t[sc].length).toBeGreaterThanOrEqual(3);
       expect(new Set(t[sc]).size).toBe(t[sc].length);
     }
-    // ヒントは台を完成させる（仕掛け・ジョーカー）ことにふれる
-    for (const t of NORMAL_END) for (const l of t.hint) expect(/仕掛け|完成|ジョーカー/.test(l)).toBe(true);
+    // ヒントは台を完成させる（仕掛け・ジョーカー）ことにふれる。扉を出たジョーカーは、残してきた最後のショーにふれる
+    for (const t of NORMAL_END.slice(0, 4)) for (const l of t.hint) expect(/仕掛け|完成|ジョーカー/.test(l)).toBe(true);
+    for (const l of NORMAL_END[4].hint) expect(/ショー|化け物|呪い/.test(l)).toBe(true);
     const line = normalLine('door', 2, { name: 'ベアコ' }, () => 0);
     expect(line).not.toContain('{');
   });

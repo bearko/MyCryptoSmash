@@ -333,9 +333,11 @@ async function story(kind, tier, label) {
 }
 if (want('story')) {
   console.log('場面の連なり…');
+  await story('revival', 3, 'ジョーカーに戻る場面');
+  await story('choice', 4, '最後の決断（ノルマ 10 を納めたジョーカー）');
   await story('final', 4, 'ラストステージの口上（ジョーカー）');
   await story('ending', 4, '真のエンディング（ジョーカー）');
-  for (let tier = 0; tier < 4; tier += 1) await story('normal', tier, `通常のエンディング（姿 ${tier}：${data.tiers[tier].name}）`);
+  for (let tier = 0; tier < 5; tier += 1) await story('normal', tier, `通常のエンディング（姿 ${tier}：${data.tiers[tier].name}${tier === 4 ? '・最後の決断で扉を出た' : ''}）`);
 }
 
 await browser.close();

@@ -413,8 +413,8 @@ export const NORMAL_END: Record<NormalScene, string[]>[] = [
     ],
     hint: [
       '仕掛けがもっとそろえば……この台、昔みたいに光るかもしれない',
-      '台を完成させてくれたら、ぼくも、もっとちゃんとした姿に戻れる気がするんだ',
-      '次は仕掛けをもっとたくさん。……そうしたら、見せたいものがあるんだ',
+      '台が完成すりゃ……この体も、もっとましな姿に戻れる気がする',
+      '次は仕掛けをもっとそろえな。……そのとき、見せたいものがある',
     ],
   },
   // 2：ウィズダムピエロ（レア）
@@ -443,8 +443,21 @@ export const NORMAL_END: Record<NormalScene, string[]>[] = [
       '仕掛けがそろえば、Crazy Joker は町いちばんに戻れる。……また来てくれるよな、相棒',
     ],
   },
+  // 4：ジョーカー（最後の決断で「扉を出る」を選んだ）
+  {
+    door: [
+      '……そうか。約束だ、扉は開けよう、{name}',
+      '行け、相棒。外の夜風は気持ちいいぞ',
+      'おまえの決めたことだ。……扉は開いている',
+    ],
+    hint: [
+      '化け物どもは、まだ台に巣くったままだ。……気が向いたら、また来い',
+      '最後のショーは、いつでも待ってる。……また呼ぶぜ、相棒',
+      'Crazy Joker の呪いは、まだ解けちゃいない。次は最後まで付き合ってくれ',
+    ],
+  },
 ];
-/** 通常のエンディングのセリフ（姿 0〜3。ジョーカーはここには来ない） */
+/** 通常のエンディングのセリフ（姿 0〜3。4 はジョーカーが最後の決断で「扉を出る」を選んだとき） */
 export function normalLine(scene: NormalScene, tier: number, ctx: LineCtx = {}, rng: () => number = Math.random): string {
   const list = NORMAL_END[Math.max(0, Math.min(NORMAL_END.length - 1, tier))][scene];
   return fillLine(list[Math.floor(rng() * list.length) % list.length], ctx);

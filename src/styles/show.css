@@ -355,6 +355,8 @@ html.calm .go-item { animation: none; opacity: 0; }
 .st-input { flex: 1; min-width: 0; height: 50px; padding: 0 12px; font: 400 18px / 1 var(--k-body); color: var(--k-ink-0); background: #fff; border: 3px solid var(--k-ink-0); border-radius: 0; box-shadow: 3px 3px 0 var(--k-ink-0); -webkit-user-select: text; user-select: text; touch-action: manipulation; }
 .st-input:focus { outline: 3px solid var(--k-emb-0); outline-offset: 2px; }
 .st-ask .k-btn { flex: none; }
+/* 最後の場面で選ぶボタン（最後の決断）：縦に並べる。黄の主ボタンは 1 つ */
+.st-choices, .st-one { display: flex; flex-direction: column; gap: 10px; width: 100%; }
 .st-skip.k-btn { position: absolute; top: calc(var(--safe-t) + 10px); right: calc(var(--safe-r) + 12px); z-index: 4; min-height: 44px; padding-inline: 14px; font: 400 var(--k-t-m) / 1 var(--k-en); letter-spacing: 0.08em; }
 html.kb .story.asking .st-skip { display: none; }
 .st-bang { position: absolute; left: 0; right: 0; top: 28%; z-index: 5; text-align: center; pointer-events: none; font: 400 clamp(56px, 19vw, 100px) / 1 var(--k-display); color: var(--k-blood-0); -webkit-text-stroke: 9px var(--k-bone-0); paint-order: stroke fill; text-shadow: 6px 8px 0 var(--k-ink-0); animation: st-bang 1.4s var(--k-out) forwards; }

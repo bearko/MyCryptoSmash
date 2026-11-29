@@ -54,6 +54,8 @@ export interface Challenge {
   bestGum: number;
   /** ラストステージに挑んでいる（ノルマの代わりにボスラッシュ） */
   final: boolean;
+  /** ラストステージの前の「最後の決断」をまだ選んでいない（leaveBeforeFinal・main.ts の askFinal） */
+  finalAsk?: boolean;
   /** ラストステージに挑んだ回数（始めた時点で数える。FINAL_TRIES で GAME OVER） */
   finalPlayed: number;
   /** 古いセーブの「あとで選ぶ」で取っておいた Limited の候補と、持ちこした選ぶ権利（いまは閉じれば候補も権利も残るので、新しくは書かない） */
@@ -260,7 +262,7 @@ export function deliver(s: Save): { emblems: number; spare: number; need: number
   if (s.endless) s.endlessBest = Math.max(s.endlessBest ?? 0, n);
   const tier = clownTier(toyCount(s.toys));
   const final = finalReady(n, tier, s.endless);
-  if (final) { s.quota.final = true; s.quota.finalPlayed = 0; }
+  if (final) { s.quota.final = true; s.quota.finalPlayed = 0; s.quota.finalAsk = true; }
   const ending = normalEnd(n, tier, s.endless);
   if (ending) {
     // 部屋から出る：Limited は選ばない。記録を残し、エンディングを見たら最初から（clearChallenge）
@@ -269,6 +271,21 @@ export function deliver(s: Save): { emblems: number; spare: number; need: number
     s.clearRecord = { name: s.name, plays: s.quota.plays, bestGum: s.quota.bestGum, tier };
   }
   return { emblems, spare, need: st.need, final, ending, tutorial: false, gift: 0 };
+}
+
+/**
+ * 最後の決断（ユーザーの指定）：ジョーカーでノルマ 10 を納めたあと、「最後のショーへ」か「扉を出る」かを選ぶ。
+ * 扉を出る：ラストステージには行かず、ジョーカーのまま通常のエンディングへ（記録の姿は 4。Limited は選ばない）。
+ * まだ選んでいない間は quota.finalAsk が立つ（閉じて開き直したら、もう一度たずねる）
+ */
+export function leaveBeforeFinal(s: Save): void {
+  const c = s.quota;
+  c.final = false;
+  c.finalPlayed = 0;
+  c.finalAsk = false;
+  c.picks = 0;
+  s.pendingNormal = true;
+  s.clearRecord = { name: s.name, plays: c.plays, bestGum: c.bestGum, tier: JOKER_TIER };
 }
 
 /**

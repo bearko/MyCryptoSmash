@@ -23,7 +23,7 @@ import { openChat, platformOn, setPlaying, startPlatform } from './ui/platform';
 import { version } from '../package.json';
 import { clownHush, clownSay, startTalk, talkHtml } from './ui/talk';
 import { NAME_MAX, cleanName, clownLine, finalLine, preScene, rewindLine, tutorialLine } from './game/clown-lines';
-import { openEnding, openFinalIntro, openNormalEnding } from './ui/ending';
+import { openEnding, openFinalChoice, openFinalIntro, openNormalEnding, openRevival } from './ui/ending';
 import { FINAL_FLOORS } from './game/final';
 import { CLOWN_STEPS, TOY_IDS, clownArt, clownOf, restockToys, toysUnlocked, type ToyId } from './game/toys';
 import { toyThumb } from './ui/toy-thumb';
@@ -56,7 +56,7 @@ import { World, type WorldEvents } from './game/world';
 import { PinballWorld, topSource } from './game/pinball';
 import { Tally, settle } from './game/tally';
 import { runPayout } from './ui/payout';
-import { FINAL_TRIES, QUOTAS, QUOTA_PLAYS, canPlay, clearChallenge, commitFocus, commitPlay, deliver, finalResult, malletLv, malletPoints, playEmblems, quotaBonus, quotaEmblems, quotaStatus, recordPlay, resetChallenge, skipTutorial, startPlay, tutorialState, type TutorialKey } from './game/quota';
+import { FINAL_TRIES, JOKER_TIER, QUOTAS, QUOTA_PLAYS, canPlay, clearChallenge, commitFocus, commitPlay, deliver, finalResult, leaveBeforeFinal, malletLv, malletPoints, playEmblems, quotaBonus, quotaEmblems, quotaStatus, recordPlay, resetChallenge, skipTutorial, startPlay, tutorialState, type TutorialKey } from './game/quota';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string): T => document.getElementById(id) as T;
 const esc = (s: string): string => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -708,6 +708,8 @@ const home = initHome($('home'), save, {
       // ピエロの姿が上がった：閉じると光の帯が画面をなめる
       if (to > from) void beat('evolve'); else syncClown();
       home.refresh();
+      // ジョーカーに戻った：タップで送る場面（台が目をさまし、看板が灯り、名乗る。ユーザーの指定）
+      if (to >= JOKER_TIER && from < JOKER_TIER) window.setTimeout(() => openRevival($('app'), save, () => { writeSave(save); home.refresh(); }), isCalm() ? 200 : 700);
     }, () => {
       // ピエロの絵が変わった瞬間：画面全体の色が戻り、電球が順に灯る
       syncClown(true);
@@ -787,6 +789,7 @@ function resume(): void {
     return;
   }
   if (save.pendingNormal) { normalEnding(); return; }
+  if (save.quota.final && save.quota.finalAsk) { askFinal($('result').querySelector('.result-card')); return; }
   if ((save.quota.heatLeft ?? 0) > 0 && openHeatLeft($('app'), save, () => { calcAll(); applyStats(); writeSave(save); resume(); })) return;
   const st = quotaStatus(save.quota, save.gum);
   // 開き直したときは、いつも台の画面から（ユーザーの指定）。納められるなら台の左のふちに「DEPOSIT!」の札が出る。
@@ -1334,26 +1337,44 @@ function doDeposit(card: HTMLElement, panel: HTMLElement): void {
       sp.remove();
       // ジョーカーでないままノルマ 10 を納めた：通常のエンディング（Limited は選ばない）
       if (r.ending) { normalEnding(); return; }
+      // ジョーカーでノルマ 10 を納めた：最後の決断（最後のショーへ／扉を出る）
+      if (r.final) { askFinal(card); return; }
       openPicks(() => {
-        if (!r.final) {
-          home.refresh();
-          if (drawerOpen && drawerMust && readyOn) arm(); // プレイを使いきっていた台：納めたので球を打ち出しの通路へ
-          if (drawerOpen && !quotaStatus(save.quota, save.gum).canPay) { $('result').classList.add('drawer-out'); sfx('wipe', { vol: 0.6 }); setTimeout(() => { $('result').hidden = true; endDrawer(); syncReady(); }, isCalm() ? 150 : 520); }
-          renderQuota(card, false);
-          return;
-        }
-        // ラストステージの始まり：ジョーカーの口上のあと、タイトルへ
-        openFinalIntro($('app'), save, () => {
-          $('result').hidden = true;
-          endDrawer();
-          card.classList.remove('locked');
-          home.show(1);
-        });
+        home.refresh();
+        if (drawerOpen && drawerMust && readyOn) arm(); // プレイを使いきっていた台：納めたので球を打ち出しの通路へ
+        if (drawerOpen && !quotaStatus(save.quota, save.gum).canPay) { $('result').classList.add('drawer-out'); sfx('wipe', { vol: 0.6 }); setTimeout(() => { $('result').hidden = true; endDrawer(); syncReady(); }, isCalm() ? 150 : 520); }
+        renderQuota(card, false);
       });
     };
     sp.addEventListener('click', next);
     setTimeout(next, 3600);
   }, 1050);
+}
+
+/**
+ * 最後の決断（ユーザーの指定）：「最後のショーへ」→ Limited を選んでから口上 → ラストステージ。
+ * 「扉を出る」→ ジョーカーのまま通常のエンディング（leaveBeforeFinal）。選ぶ前に閉じたら、開き直したときにもう一度たずねる（resume）
+ */
+function askFinal(card: HTMLElement | null): void {
+  openFinalChoice($('app'), save, (choice) => {
+    if (choice === 'leave') {
+      leaveBeforeFinal(save);
+      writeSave(save);
+      normalEnding();
+      return;
+    }
+    save.quota.finalAsk = false;
+    writeSave(save);
+    openPicks(() => {
+      // ラストステージの始まり：ジョーカーの口上のあと、台へ
+      openFinalIntro($('app'), save, () => {
+        $('result').hidden = true;
+        endDrawer();
+        card?.classList.remove('locked');
+        home.show(1);
+      });
+    });
+  });
 }
 
 /** 通常のエンディング：扉が開くが台は古ぼけたまま。見終えたら、スキルツリーを持って最初からやり直す */
@@ -1884,7 +1905,9 @@ if (params.has('review')) {
       say: (text: string) => clownSay($('callouts'), text, 600000),
       toyGet: (id: ToyId, from: number, to: number) => showToyGet($('app'), id, from, to, save.name, () => undefined),
       intro: () => openIntro($('app'), save, () => undefined),
-      story: (kind: 'final' | 'ending' | 'normal') => (kind === 'final' ? openFinalIntro : kind === 'ending' ? openEnding : openNormalEnding)($('app'), save, () => undefined),
+      story: (kind: 'final' | 'ending' | 'normal' | 'revival' | 'choice') => (kind === 'revival' ? openRevival($('app'), save, () => undefined)
+        : kind === 'choice' ? openFinalChoice($('app'), save, () => undefined)
+          : (kind === 'final' ? openFinalIntro : kind === 'ending' ? openEnding : openNormalEnding)($('app'), save, () => undefined)),
       gameOver: () => gameOver(),
     };
   });
