@@ -72,6 +72,8 @@ export interface Save {
   pendingEnding?: boolean;
   /** ジョーカーでないままノルマ 10 を納めた（通常のエンディング）が、まだ見ていない。見たら最初からやり直す */
   pendingNormal?: boolean;
+  /** GAME OVER で夜が巻き戻った直後（次に台を見せたとき、ピエロが「どこかで会ったっけ？」と言って消す） */
+  rewound?: boolean;
   /** 通常のエンディングで部屋を出た回数と、いちばん最近の記録 */
   clears?: number;
   clearRecord?: { name: string; plays: number; bestGum: number; tier: number };

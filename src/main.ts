@@ -22,7 +22,7 @@ import { openTitle, type Title } from './ui/title';
 import { openChat, platformOn, setPlaying, startPlatform } from './ui/platform';
 import { version } from '../package.json';
 import { clownHush, clownSay, startTalk, talkHtml } from './ui/talk';
-import { NAME_MAX, cleanName, clownLine, finalLine, preScene, tutorialLine } from './game/clown-lines';
+import { NAME_MAX, cleanName, clownLine, finalLine, preScene, rewindLine, tutorialLine } from './game/clown-lines';
 import { openEnding, openFinalIntro, openNormalEnding } from './ui/ending';
 import { FINAL_FLOORS } from './game/final';
 import { CLOWN_STEPS, TOY_IDS, clownArt, clownOf, restockToys, toysUnlocked, type ToyId } from './game/toys';
@@ -916,9 +916,14 @@ function arm(talk = false): void {
   if (tutorialState(save).guided) return;
   // 台に宿るピエロが、残りのプレイとノルマにひとこと（右上のピエロの吹き出し）
   const tier = clownOf(save);
+  // 夜が巻き戻ったあとの最初の台：ピエロはプレイヤーを忘れている（名前だけ、なぜか覚えている）
+  const rewound = !!save.rewound && !pre.final;
+  if (rewound) { save.rewound = false; writeSave(save); }
   const line = pre.final
     ? finalLine('pre', { name: save.name, tries: pre.left })
-    : clownLine(preScene(pre.left, pre.canPay), tier, { name: save.name, left: pre.left, rest: fmt(Math.max(0, Math.ceil(pre.need - save.gum))) });
+    : rewound
+      ? rewindLine({ name: save.name })
+      : clownLine(preScene(pre.left, pre.canPay), tier, { name: save.name, left: pre.left, rest: fmt(Math.max(0, Math.ceil(pre.need - save.gum))) });
   setTimeout(() => { if (readyOn) clownSay($('callouts'), line, 4200); }, 500);
   // はじめての人には、すぐに「引っぱって離す」の手の動きを見せる
   if (save.runs === 0) setTimeout(() => { if (readyOn && pinball.waiting) showLaunchHint($('app')); }, 900);
@@ -1582,10 +1587,12 @@ function gameOver(): void {
         ? `${btn('本編', { kind: 'go', big: true, sub: 'QUOTA 1〜10', sfx: 'confirm', attrs: { 'data-act': 'retry' } })}${btn('エンドレス', { kind: 'curse', big: true, sub: 'ENDLESS', sfx: 'confirm', attrs: { 'data-act': 'endless' } })}`
         : btn('もう一度', { kind: 'go', big: true, wide: true, sfx: 'confirm', attrs: { 'data-act': 'retry' } })}</div>
     </div>`;
-  // 見せ場：縞の幕が左右から閉じ、その裏で GAME OVER の画面に入れかわる。ピエロの段階も戻る
+  // 見せ場：目の前が真っ暗になり（ユーザーの指定）、まっくらの中に GAME OVER の字だけが出る。黒がほどけて失う品が穴へ。
+  // 世界の中では「夜が巻き戻る」：Crazy Joker が全部を飲みこみ、最初の夜に戻る。ピエロも姿と一緒にプレイヤーとの記憶を失い、
+  // 残るのは体が覚えた腕（スキルツリー）だけ（ユーザーの指定）。戻ったあとの最初のひとことは REWIND_LINES（save.rewound）
   const calm = isCalm();
   const each = calm ? 0 : 150;
-  const t0 = calm ? 300 : 1500;
+  const t0 = calm ? 300 : 2300;
   void beat('gameover', { mid: () => {
     $('app').appendChild(el);
     startTalk(el, t0 + items.length * each + 500);
@@ -1594,11 +1601,11 @@ function gameOver(): void {
     setTimeout(() => { el.classList.add('is-done'); if (overOpen) sfx('shimmer'); }, t0 + items.length * each + 700);
   } });
   sfx('over');
-  flash($('callouts'), 'rgba(229,22,58,0.9)');
   buzz([0, 80, 60, 120]);
   const restart = (endless: boolean): void => {
     if (!overOpen) return;
     resetChallenge(save, endless);
+    save.rewound = true; // 夜が巻き戻った：次に台を見せたとき、ピエロが「どこかで会ったっけ？」
     fixParty(save);
     restockAll(save);
     setJokerTier(clownOf(save));

@@ -75,14 +75,20 @@ function overlay(cls: string, html: string, ms: number, root?: HTMLElement): Pro
  * - launch：打ち出した瞬間。上を帯が斜めに抜け、text（台の名前）と sub（秒数）を叩きつける。台は覆わない（0.95 秒）
  * - timeup：墨の三角が上下からかみ合って閉じ、text を判のように出して開く（1.45 秒。mid で RESULT を用意）
  * - deposit：判を押す（text。省くと PAID）。0.75 秒
- * - gameover：縞の幕が左右から閉じ、mid で GAME OVER の画面を入れ、開く（1 秒）
+ * - gameover：目の前が真っ暗になる（ユーザーの指定）。上下のまぶたが一度よろめいて閉じ、まっくらの間に mid で GAME OVER の画面を入れ、
+ *   黒がほどける（1 秒。GAME OVER の画面もはじめは黒で、字だけが先に出る）
  * - evolve：光の帯が画面を 1 回なめる（setClown(n, true) と組で。1.1 秒）
  */
 export async function beat(name: BeatName, opts: BeatOpts = {}): Promise<void> {
   emit('kit:beat', { name, phase: 'start' });
   const calm = isCalm();
   if (name === 'timeup') await wipe('clap', () => { opts.mid?.(); emit('kit:beat', { name, phase: 'mid' }); }, { text: 'TIME UP!', ...opts });
-  else if (name === 'gameover') await wipe('curtain', () => { opts.mid?.(); emit('kit:beat', { name, phase: 'mid' }); }, { ms: 1000, ...opts });
+  else if (name === 'gameover') {
+    const done = overlay(`k-beat--blackout${calm ? ' is-calm' : ''}`, '<i></i><i></i>', calm ? 520 : 1000, opts.root);
+    await sleep(calm ? 260 : 660);
+    try { opts.mid?.(); } finally { emit('kit:beat', { name, phase: 'mid' }); }
+    await done;
+  }
   else if (name === 'launch') {
     await overlay('k-beat--launch', `<i></i><b><span>${esc(opts.text ?? '')}</span>${opts.sub ? `<em>${esc(opts.sub)}</em>` : ''}</b>`, calm ? 700 : 950, opts.root);
   } else if (name === 'deposit') {

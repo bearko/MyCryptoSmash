@@ -471,6 +471,19 @@ html.calm .k-banner-in, html.calm .k-banner b { animation: k-fade 1.8s ease-out 
 .k-beat--wake > i { position: absolute; top: -20%; bottom: -20%; left: 0; width: 46%; transform: translateX(-140%) skewX(-18deg); background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--k-ticket-0) 55%, transparent) 40%, #fff 50%, color-mix(in oklab, var(--k-ticket-0) 55%, transparent) 60%, transparent); animation: k-wake-sweep 1.1s cubic-bezier(0.5, 0, 0.2, 1) both; }
 @keyframes k-wake-sweep { to { transform: translateX(340%) skewX(-18deg); } }
 html.calm .k-beat--wake { display: none; }
+/* gameover：目の前が真っ暗になる（ユーザーの指定）。上下のまぶたが半分閉じて少し開き直し、閉じきる → 黒がほどけて GAME OVER の画面へ */
+.k-beat--blackout { z-index: 70; animation: k-bo-out 0.34s ease-out 0.66s forwards; }
+.k-beat--blackout::after { content: ''; position: absolute; inset: 0; background: #000; opacity: 0; animation: k-bo-dark 0.62s ease-in forwards; }
+.k-beat--blackout > i { position: absolute; left: -12%; right: -12%; height: 56%; background: #000; z-index: 1; }
+.k-beat--blackout > i:first-child { top: 0; border-radius: 0 0 50% 50% / 0 0 34% 34%; animation: k-lid-top 0.62s cubic-bezier(0.5, 0, 0.75, 0.35) both; }
+.k-beat--blackout > i:last-child { bottom: 0; border-radius: 50% 50% 0 0 / 34% 34% 0 0; animation: k-lid-bot 0.62s cubic-bezier(0.5, 0, 0.75, 0.35) both; }
+@keyframes k-lid-top { 0% { transform: translateY(-105%); } 45% { transform: translateY(-48%); } 62% { transform: translateY(-62%); } 100% { transform: translateY(0); } }
+@keyframes k-lid-bot { 0% { transform: translateY(105%); } 45% { transform: translateY(48%); } 62% { transform: translateY(62%); } 100% { transform: translateY(0); } }
+@keyframes k-bo-dark { 50% { opacity: 0.35; } 100% { opacity: 1; } }
+@keyframes k-bo-out { to { opacity: 0; } }
+.k-beat--blackout.is-calm > i { display: none; }
+.k-beat--blackout.is-calm { animation-delay: 0.26s; }
+.k-beat--blackout.is-calm::after { animation-duration: 0.26s; }
 /* 弾ける：スートの紙吹雪（kit の burst(el)） */
 .k-confetti { position: absolute; z-index: 71; pointer-events: none; font-size: 16px; animation: k-confetti 0.9s cubic-bezier(0.1, 0.7, 0.3, 1) both; }
 @keyframes k-confetti { 0% { transform: translate(0, 0) rotate(0) scale(0.4); opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(1); opacity: 0; } }

@@ -74,7 +74,7 @@ export const CLOWN_TABLE: Table[] = [
     gameOver: [
       'へへっ、残念でした。ぜーんぶこいつがいただくよ',
       'ほらね、言ったろ？ その腕じゃ無理だって',
-      'また来なよ、{name}。……どうせ出られないんだからさ',
+      'へへっ、また最初の夜からさ。……どうせ出られないんだからね',
     ],
   },
   // 1：エリートピエロ（アンコモン）— 少し興味を持つ
@@ -116,8 +116,8 @@ export const CLOWN_TABLE: Table[] = [
     ],
     gameOver: [
       '……ここまでか。惜しかったな、{name}',
-      '台がまた静かになる。……少し、さみしいな',
-      'またやり直しだ。……でも、おまえなら次は行ける気がする',
+      'こいつがまた静かになる。……少し、さみしいな',
+      '夜が巻き戻る。……忘れても、おまえなら次は行ける気がする',
     ],
   },
   // 2：ウィズダムピエロ（レア）— 助言しはじめる（過去を少しにおわせる）
@@ -161,7 +161,7 @@ export const CLOWN_TABLE: Table[] = [
     gameOver: [
       '……すまない、{name}。こいつの寂しさは、止められないんだ',
       '倍率の並べ方、もう一度考えてみな。次はいける',
-      'また一からだ。……でも、スキルツリーは残る。無駄じゃない',
+      'また一からだ。……でも、おまえの腕は体が覚えてる。無駄じゃない',
     ],
   },
   // 3：アルルカン（エピック）— 本気で応援
@@ -203,7 +203,7 @@ export const CLOWN_TABLE: Table[] = [
     ],
     gameOver: [
       'くそっ……{name}、ここで終わりなんて！',
-      '呪いめ……！ {name}、また来てくれ。待ってる',
+      '呪いめ……！ 夜が巻き戻る。……次の俺が忘れてても、また呼んでくれ',
       '悔しいな。でも、おまえとならまた育てられる',
     ],
   },
@@ -246,7 +246,7 @@ export const CLOWN_TABLE: Table[] = [
     ],
     gameOver: [
       '……すまねえ、相棒。呪いはまだ、俺より強かった',
-      '{name}、また一からだ。……でも俺は、おまえを待ってる',
+      '{name}、また一からだ。……忘れても、俺はきっと、またおまえを呼ぶ',
       'こんな終わりは認めない。もう一度だ、相棒',
     ],
   },
@@ -284,6 +284,18 @@ export function clownLine(scene: ClownScene, tier: number, ctx: LineCtx = {}, rn
   lastLine = pick;
   return fillLine(pick, ctx);
 }
+// ---------------------------------------------------------------- 夜が巻き戻ったあと（GAME OVER のあとの最初の台）
+// GAME OVER は「夜が巻き戻る」（ユーザーの指定）：Crazy Joker が全部を飲みこみ、最初の夜に戻る。ピエロ（コモンに戻る）は
+// プレイヤーとの記憶をなくしているが、名前だけはなぜか覚えている。残るのは体が覚えた腕（スキルツリー）だけ。
+export const REWIND_LINES: string[] = [
+  '……おや、{name}？ 名前だけ、なぜか覚えてる。どこかで会ったっけ？',
+  'へへっ、いらっしゃい……{name}、だっけ？ はじめてじゃない気がするねえ',
+  '夜がまた始まったねえ。……{name}、前にもここにいなかったかい？',
+];
+export function rewindLine(ctx: LineCtx = {}, rng: () => number = Math.random): string {
+  return fillLine(REWIND_LINES[Math.floor(rng() * REWIND_LINES.length) % REWIND_LINES.length], ctx);
+}
+
 /** プレイの前の場面：最後の 1 プレイ・もう納められる・ふつう */
 export function preScene(left: number, canPay: boolean): ClownScene {
   if (canPay) return 'ready';

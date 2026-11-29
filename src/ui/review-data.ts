@@ -1,7 +1,7 @@
 // ピエロのセリフの見直し用のデータ（scripts/review-lines.mjs が ?review=1 の画面から読む）。遊びには使わない。
 // セリフの表はゲームが使うものをそのまま渡す（ここに写さない）。どの場面で出るかの説明もここに書く。
 
-import { CLOWN_SCENES, CLOWN_TABLE, FINAL_LINES, NORMAL_END, TUTORIAL_LINES, TUTORIAL_SCENES, type ClownScene, type TutorialScene } from '../game/clown-lines';
+import { CLOWN_SCENES, CLOWN_TABLE, FINAL_LINES, NORMAL_END, REWIND_LINES, TUTORIAL_LINES, TUTORIAL_SCENES, type ClownScene, type TutorialScene } from '../game/clown-lines';
 import { CLOWN_NAME, CLOWN_STEPS } from '../game/toys';
 import { INTRO_BEATS } from './intro';
 
@@ -36,6 +36,7 @@ export function reviewData(): unknown {
       { id: 'pre', title: 'ラストステージの前', when: 'ラストステージの台を見せたとき（{tries} はのこりの回数）', lines: FINAL_LINES.pre },
       { id: 'fail', title: 'ラストステージに失敗', when: 'ボスラッシュを倒しきれず、まだ挑めるとき', lines: FINAL_LINES.fail },
       { id: 'title', title: '（使っていない）', when: 'どこからも呼ばれていない', lines: FINAL_LINES.title },
+      { id: 'rewind', title: '夜が巻き戻ったあと（コモン）', when: 'GAME OVER の「もう一度」のあと、はじめて台を見せたとき。ピエロはプレイヤーを忘れていて、名前だけ覚えている', lines: REWIND_LINES },
     ],
     normal: (['door', 'hint'] as const).map((sc) => ({ id: sc, title: sc === 'door' ? '通常のエンディング：扉を開ける' : '通常のエンディング：次へのヒント', when: 'ジョーカーでないままノルマ 10 を納めたとき（姿 0〜3）', tiers: NORMAL_END.map((t) => t[sc]) })),
     intro: INTRO_BEATS.map((b) => ({ sc: b.sc, who: b.who ?? '', text: b.text })),

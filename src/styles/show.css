@@ -279,10 +279,19 @@ html.pc .py-sum[data-heat='4'], html.pc .py-sum[data-heat='5'], html.pc .py-sum[
   background: var(--k-dots), radial-gradient(90% 60% at 50% 46%, #3a0612 0%, var(--k-ink-0) 70%);
 }
 .gameover.leaving { animation: k-modal-out 0.45s var(--k-in) forwards; pointer-events: none; }
+/* はじめはまっくら（目の前が真っ暗になったまま）で GAME OVER の字だけ。黒がほどけて、失う品が並ぶ */
+.gameover::before { content: ''; position: absolute; inset: 0; background: #000; pointer-events: none; animation: go-dark 0.6s ease-out 1.45s forwards; }
+@keyframes go-dark { to { opacity: 0; } }
+.go-in { position: relative; }
+html.calm .gameover::before { animation-delay: 0.5s; animation-duration: 0.3s; }
+/* 穴と品は、黒がほどけてから */
+.go-pit { animation: go-pit-in 0.4s ease-out 1.5s both; }
+@keyframes go-pit-in { from { opacity: 0; } }
+html.calm .go-pit { animation-delay: 0.5s; }
 .go-in { width: 100%; max-width: 400px; max-height: 100%; display: grid; justify-items: center; gap: 12px; }
-.gameover h2 { margin: 0; font: 400 clamp(60px, 21vw, 96px) / 0.8 var(--k-en); letter-spacing: 0.03em; text-align: center; color: var(--k-blood-0); -webkit-text-stroke: 8px var(--k-ink-0); paint-order: stroke fill; text-shadow: 5px 6px 0 var(--k-bone-0); rotate: -5deg; animation: go-title 0.9s var(--k-out) 0.5s both; }
+.gameover h2 { margin: 0; font: 400 clamp(60px, 21vw, 96px) / 0.8 var(--k-en); letter-spacing: 0.03em; text-align: center; color: var(--k-blood-0); -webkit-text-stroke: 8px var(--k-ink-0); paint-order: stroke fill; text-shadow: 5px 6px 0 var(--k-bone-0); rotate: -5deg; animation: go-title 0.9s var(--k-out) 0.3s both; }
 @keyframes go-title { 0% { transform: translateY(-80px) rotate(-14deg) scale(1.3); opacity: 0; } 50% { opacity: 1; transform: translateY(8px) rotate(3deg); } 70% { transform: translateY(-3px) rotate(-1deg); } 100% { transform: none; } }
-.go-need { display: flex; align-items: baseline; gap: 6px; font: 400 var(--k-t-xl) / 1 var(--k-en); color: var(--k-bone-0); animation: k-in var(--k-mid) var(--k-out) 1s both; }
+.go-need { display: flex; align-items: baseline; gap: 6px; font: 400 var(--k-t-xl) / 1 var(--k-en); color: var(--k-bone-0); animation: k-in var(--k-mid) var(--k-out) 1.7s both; }
 .go-need .k-tag { margin-right: 6px; align-self: center; }
 .go-need b:first-of-type { color: var(--k-blood-0); font-weight: 400; font-size: 1.2em; }
 .go-need b { font-weight: 400; }
@@ -293,7 +302,7 @@ html.pc .go-pit { --R: 118px; width: 280px; }
 .go-hole::after { content: ''; position: absolute; inset: 30%; border-radius: 50%; background: #000; }
 .gameover.is-done .go-hole { scale: 0; opacity: 0; }
 /* 失う品：輪になって並び、1 つずつ渦を巻いて穴へ */
-.go-item { --a: calc(var(--i) * 360deg / var(--n)); position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; transform: rotate(var(--a)) translateY(calc(var(--R) * -1)); animation: go-show 0.3s var(--k-out) calc(0.9s + var(--i) * 40ms) backwards, go-suck 0.75s cubic-bezier(0.5, 0, 0.9, 0.4) calc(1.5s + var(--i) * 150ms) forwards; }
+.go-item { --a: calc(var(--i) * 360deg / var(--n)); position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; transform: rotate(var(--a)) translateY(calc(var(--R) * -1)); animation: go-show 0.3s var(--k-out) calc(1.7s + var(--i) * 40ms) backwards, go-suck 0.75s cubic-bezier(0.5, 0, 0.9, 0.4) calc(2.3s + var(--i) * 150ms) forwards; }
 @keyframes go-show { from { opacity: 0; scale: 0.3; } }
 @keyframes go-suck { 0% { transform: rotate(var(--a)) translateY(calc(var(--R) * -1)); } 25% { transform: rotate(calc(var(--a) - 14deg)) translateY(calc(var(--R) * -1.08)); } 100% { transform: rotate(calc(var(--a) + 250deg)) translateY(0) scale(0.05); opacity: 0; } }
 .go-item > span { position: relative; display: grid; place-items: center; width: 100%; height: 100%; rotate: calc(var(--a) * -1); background: var(--k-dots-ink), var(--k-bone-0); border: 3px solid var(--k-ink-0); box-shadow: 3px 3px 0 var(--k-blood-0); }
@@ -319,8 +328,8 @@ html.pc .go-pit { --R: 118px; width: 280px; }
 .go-tree i:nth-child(2) { right: -30px; top: -30px; background: var(--k-blue); }
 .go-tree i:nth-child(3) { right: -30px; bottom: -30px; background: var(--k-green); }
 .go-tree i:nth-child(4) { left: -30px; bottom: -30px; background: var(--k-ticket-0); }
-.gameover .talk { max-width: 340px; margin: 14px auto 0; animation: k-in var(--k-mid) var(--k-out) 1.2s both; }
-.go-btns { display: flex; gap: 12px; width: 100%; justify-content: center; animation: k-in var(--k-mid) var(--k-out) 1.4s both; }
+.gameover .talk { max-width: 340px; margin: 14px auto 0; animation: k-in var(--k-mid) var(--k-out) 2s both; }
+.go-btns { display: flex; gap: 12px; width: 100%; justify-content: center; animation: k-in var(--k-mid) var(--k-out) 2.2s both; }
 .go-btns .k-btn { flex: 1; }
 html.calm .go-item { animation: none; opacity: 0; }
 
