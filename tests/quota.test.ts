@@ -249,7 +249,7 @@ describe('チュートリアル（ノルマ 0）', () => {
       expect(buyToy(s, TUTORIAL_PARTS[k])).toBe(true);
       expect(s.emblems).toBe(0);
       expect(s.toyShop).toEqual([]);
-      expect(tutorialState(s).key).toBe('again');
+      expect(tutorialState(s).key).toBe(k === 0 ? 'again' : 'last');
     }
     expect(s.toys).toEqual(['sling', 'inlane']);
     // 3 プレイ目のあと：⑦はまだ並ばず、入金口へ

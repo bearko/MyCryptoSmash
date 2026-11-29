@@ -68,7 +68,7 @@ describe('ピエロのセリフ', () => {
     expect(s.name).toBe('ベアコ');
   });
   it('チュートリアル：どの場面にもセリフが 3 つ以上あり、差しこみ残しがない（tutorialState の鍵すべて）', () => {
-    const keys: TutorialKey[] = ['launch', 'sling', 'inlane', 'bumper', 'again', 'deposit', 'start'];
+    const keys: TutorialKey[] = ['launch', 'sling', 'inlane', 'bumper', 'again', 'last', 'deposit', 'start'];
     for (const k of keys) expect(TUTORIAL_SCENES).toContain(k);
     for (const sc of TUTORIAL_SCENES) {
       const list = TUTORIAL_LINES[sc];
@@ -76,10 +76,13 @@ describe('ピエロのセリフ', () => {
       expect(new Set(list).size).toBe(list.length);
       for (const raw of list) expect(fillLine(raw, { name: 'ベアコ', left: 2, rest: '30' })).not.toMatch(/[{}]/);
     }
-    // 部品を買う場面は、その部品の名前を言う
-    for (const l of TUTORIAL_LINES.sling) expect(l).toContain('三角のばね');
-    for (const l of TUTORIAL_LINES.inlane) expect(l).toContain('内側の通路');
-    for (const l of TUTORIAL_LINES.bumper) expect(l).toContain('丸いばね');
+    // 部品を買う場面は、その部品の名前（正式な呼び方）を言う
+    for (const l of TUTORIAL_LINES.sling) expect(l).toContain('「スリングショット」');
+    for (const l of TUTORIAL_LINES.inlane) expect(l).toContain('「インレーン」');
+    for (const l of TUTORIAL_LINES.bumper) expect(l).toContain('「バンパー」');
+    // 1 プレイ目は GUM を稼ぐ話、そのあとは GUM を増やす話（話をつなげる）
+    for (const l of TUTORIAL_LINES.launch) expect(l).toContain('GUM');
+    for (const l of TUTORIAL_LINES.sling) expect(l).toMatch(/GUM|稼ぎ/);
     const s = freshSave(cat.heroes[0].id);
     const k = tutorialState(s).key;
     expect(k).toBe('launch');

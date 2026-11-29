@@ -17,13 +17,14 @@ export const CLOWN_SCENE_INFO: Record<ClownScene, { title: string; when: string 
   gameOver: { title: 'GAME OVER', when: 'ノルマを 3 プレイで納められなかったとき' },
 };
 export const TUTORIAL_INFO: Record<TutorialScene, { title: string; when: string }> = {
-  launch: { title: '打ち出す', when: 'チュートリアルのはじめと、2・3 プレイ目の前（台を見せたとき）' },
-  sling: { title: '③スリングショットを買う', when: '1 プレイ目のあと（RESULT・ショップ）' },
-  inlane: { title: '④インレーンを買う', when: '2 プレイ目のあと（RESULT・ショップ）' },
-  bumper: { title: '⑦バンパーを買う', when: 'ノルマ 0 を納めたあと（ごほうびのエンブレムで）' },
-  again: { title: '買ったので次のプレイへ', when: '部品を買ったあと、台へ戻るまで' },
+  launch: { title: '1 プレイ目：GUM を稼ぐ', when: 'チュートリアルのはじめ（台を見せたとき）' },
+  sling: { title: '部品で GUM を増やす：③スリングショット', when: '1 プレイ目のあと（RESULT・ショップ）' },
+  again: { title: '2 プレイ目：部品の力を試す', when: '③を買ったあと、台へ戻るまで' },
+  inlane: { title: 'もう 1 つ足す：④インレーン', when: '2 プレイ目のあと（RESULT・ショップ）' },
+  last: { title: '3 プレイ目：最後の 1 プレイ', when: '④を買ったあと、台へ戻るまで' },
   deposit: { title: '入金口に納める', when: '3 プレイ目のあと（RESULT の入金口）' },
   gift: { title: '足りない分のおまけ', when: '3 プレイで 50 GUM に届かなかったとき（入金口で納めた直後）' },
+  bumper: { title: '⑦バンパーを買う', when: 'ノルマ 0 を納めたあと（ごほうびのエンブレムで）' },
   start: { title: '本当のノルマ 1 へ', when: 'チュートリアルを終えて台を見せたとき' },
 };
 

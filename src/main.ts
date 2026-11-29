@@ -1011,7 +1011,7 @@ function coachSpec(): CoachSpec | null {
     // 本当のノルマのはじめ：ショップやラボでは自由に買い物できるよう、何も出さない（台を見せたときにひとこと）
     return null;
   } else {
-    // launch・again・start：台へ（打ち出しの手の動きは arm が出す）
+    // launch・again・last・start：台へ（打ち出しの手の動きは arm が出す）
     target = () => (!$('result').hidden ? $('btnResAgain') : mobileTab() === 0 || mobileTab() === 2 ? navBtn(1) : null);
   }
   return { key: step, text, tier, target, place: resultOpen ? 'top' : 'auto' };
@@ -1027,7 +1027,7 @@ function tutorialTick(): void {
   // 案内つきで台を見せている間は、打ち出しの手の動きを出しておく（部品を買う番には出さない）
   if (spec && ts.next && launchHintShown()) hideLaunchHint();
   if (spec && readyOn && pinball.waiting && !pinball.hold.active && canPlay(save.quota, save.gum) && !launchHintShown()
-    && performance.now() - armedAt > 700 && (ts.key === 'launch' || ts.key === 'again' || ts.key === 'start')) showLaunchHint($('app'));
+    && performance.now() - armedAt > 700 && (ts.key === 'launch' || ts.key === 'again' || ts.key === 'last' || ts.key === 'start')) showLaunchHint($('app'));
 }
 
 /** 打ち出した瞬間：ここからプレイ（ノルマのプレイを 1 つ使い、エンブレム +1。閉じても戻らないように、始めた時点で数える） */

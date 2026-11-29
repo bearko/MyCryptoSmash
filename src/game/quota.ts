@@ -385,7 +385,7 @@ export function payReroll(s: Save): boolean {
  * deposit（入金口に 50 GUM を納める。足りなければピエロのおまけ）→ ノルマ 1 へ → bumper（ごほうびのエンブレムで⑦を買う）→
  * start（本当のノルマのはじめ。1 プレイ目を打ち出すと案内はおしまい）
  */
-export type TutorialKey = 'launch' | 'sling' | 'inlane' | 'bumper' | 'again' | 'deposit' | 'start';
+export type TutorialKey = 'launch' | 'sling' | 'inlane' | 'bumper' | 'again' | 'last' | 'deposit' | 'start';
 export interface TutorialState {
   /** いまチュートリアル（ノルマ 0）か。納めた直後（bumper・start）は、ノルマ 1 でも true */
   active: boolean;
@@ -420,7 +420,8 @@ export function tutorialState(s: Save): TutorialState {
   if (next) key = next as TutorialKey;
   else if (c.played >= QUOTA_PLAYS) key = 'deposit';
   else if (c.played === 0) key = 'launch';
-  else key = 'again';
+  // 部品を付けて次のプレイへ：2 プレイ目（again）と、最後の 3 プレイ目（last）でセリフを分ける
+  else key = c.played >= QUOTA_PLAYS - 1 ? 'last' : 'again';
   return { ...base, active: true, guided, next, key: guided ? key : null, shopLocked: guided && !!next };
 }
 /** 案内をとばす（はじめての挑戦でも、ふつうのチュートリアルのノルマ 0 として遊ぶ。納めた直後なら、そのままノルマ 1） */
