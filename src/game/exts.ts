@@ -142,8 +142,8 @@ export const heatPer = (src: GumSrc): number => HEAT_PER[src] ?? 0.1;
 
 const SRC_NAME_SHORT: Partial<Record<GumSrc, string>> = {
   bumper: 'バンパー', sling: 'スリングショット', spin: 'スピナー', lane: 'レーン', ramp: 'ランプ', loop: 'ループ', jackpot: 'ジャックポット', light: 'ライト',
-  warp: 'ワープ', mystery: 'ミステリー', enemy: '的', boss: 'ボス', hyperloop: 'ハイパーループ', castle: 'キャッスル', face: 'トーキングフェイス', crane: 'クレーン',
-  captive: 'キャプティブボール', popup: 'ポップアップターゲット', mini: 'ミニプレイフィールド', dino: 'モンスター', ufo: 'UFO', moai: 'モアイターゲット', gumlane: 'G-U-M ジャックポット', hammer: 'ハンマー', skill: 'スキルショット',
+  warp: 'ワープ', mystery: 'ミステリー', enemy: '的', boss: 'ボス', hyperloop: 'ハイパーループ', castle: 'ドローブリッジ', face: 'ピエロヘッド', crane: 'クレーン',
+  captive: 'キャプティブボール', popup: 'ポップアップターゲット', mini: 'ミニプレイフィールド', dino: 'ダイノ', ufo: 'UFO', moai: 'モアイターゲット', gumlane: 'G-U-M ジャックポット', hammer: 'ハンマー', skill: 'スキルショット',
   flipper: 'フリッパー', plunger: 'プランジャー', wall: 'ふち', inlane: 'インレーン', outlane: 'アウトレーン', booster: 'ブースター',
 };
 export const srcShort = (s: GumSrc): string => SRC_NAME_SHORT[s] ?? s;
@@ -342,21 +342,21 @@ export const EXT_DEFS: ExtDef[] = [
   // ---------------------------------------------------------------- 一点狙い（攻撃力・恐竜・ジョーカーの札）
   perMult(86, 'snipe', '渦の殻', 'ハイパーループを 1 周する', (s) => cnt(s, 'hyperloop'), 1.5, { toy: 'hyperloop', src: 'hyperloop' }),
   perLin(74, 'snipe', '砲声', 'キャノンで撃つ', (s) => use(s, 'cannon'), 0.6, { toy: 'cannon' }),
-  condX(90, 'snipe', '城崩しの角', 'キャッスルを崩したら', (s) => use(s, 'castle') > 0, (s) => `崩した ${use(s, 'castle')} 回`, 2, { toy: 'castle' }),
-  perMult(15, 'snipe', '攻城の矛', 'キャッスルの跳ね橋に当てる', (s) => cnt(s, 'castle'), 0.8, { toy: 'castle', src: 'castle' }),
+  condX(90, 'snipe', '城崩しの角', 'ドローブリッジの城を崩したら', (s) => use(s, 'castle') > 0, (s) => `崩した ${use(s, 'castle')} 回`, 2, { toy: 'castle' }),
+  perMult(15, 'snipe', '攻城の矛', 'ドローブリッジに当てる', (s) => cnt(s, 'castle'), 0.8, { toy: 'castle', src: 'castle' }),
   { series: 82, fam: 'snipe', name: '十三の刃', kind: 'chips', vals: A(2), toy: 'mega13',
     text: (v) => `13 球マルチボールの間に稼いだ基本額 +${pc(v)}`,
     eval: (s, _c, v) => E((s.megaChips / s.unit) * v, `大祭り中 ${Math.round(s.megaChips)}`) },
-  perMult(73, 'snipe', '口へのひと振り', 'トーキングフェイスの口に入れる', (s) => cnt(s, 'face'), 2, { toy: 'face', src: 'face' }),
-  perPow(178, 'snipe', 'ジョーカーの札', 'トーキングフェイスの口に入れる', (s) => cnt(s, 'face'), 1.6, { toy: 'face', src: 'face' }),
+  perMult(73, 'snipe', '口へのひと振り', 'ピエロヘッドの口に入れる', (s) => cnt(s, 'face'), 2, { toy: 'face', src: 'face' }),
+  perPow(178, 'snipe', 'ジョーカーの札', 'ピエロヘッドの口に入れる', (s) => cnt(s, 'face'), 1.6, { toy: 'face', src: 'face' }),
   perMult(34, 'snipe', '反撃返し', 'ハンマーで球が跳ねる', (s) => cnt(s, 'hammer'), 1, { toy: 'hammer', src: 'hammer' }),
   perPow(97, 'snipe', '爪の賞品', 'クレーンが球を運ぶ', (s) => use(s, 'crane'), 1.5, { toy: 'crane' }),
   condX(89, 'snipe', '水底の首', 'キャプティブボールの大当たり（てっぺんに 3 回）で', (s) => use(s, 'captive') > 0, (s) => `大当たり ${use(s, 'captive')} 回`, 2, { toy: 'captive' }),
   perChips(13, 'snipe', 'カエル射ち', 'ポップアップターゲットに当てる', (s) => cnt(s, 'popup'), 5, { toy: 'popup', src: 'popup' }),
   perMult(94, 'snipe', '頭突き', 'モアイに当てる', (s) => cnt(s, 'moai'), 0.15, { toy: 'moai', src: 'moai' }),
   perPow(87, 'snipe', '上空の翼', 'ミニプレイフィールドで MINI JACKPOT になる', (s) => use(s, 'mini'), 1.3, { toy: 'mini' }),
-  perMult(88, 'snipe', '腹ぺこ', '怪物が球をかむ', (s) => cnt(s, 'dino'), 0.4, { toy: 'dino', src: 'dino' }),
-  perLin(93, 'snipe', '丸のみ', '怪物が球を食べる', (s) => use(s, 'dino'), 0.6, { toy: 'dino' }),
+  perMult(88, 'snipe', '腹ぺこ', 'ダイノが球をかむ', (s) => cnt(s, 'dino'), 0.4, { toy: 'dino', src: 'dino' }),
+  perLin(93, 'snipe', '丸のみ', 'ダイノが球を食べる', (s) => use(s, 'dino'), 0.6, { toy: 'dino' }),
   perMult(161, 'snipe', '光線の照準', 'UFO に当てる', (s) => cnt(s, 'ufo'), 0.2, { toy: 'ufo', src: 'ufo' }),
   perLin(100, 'snipe', '開く円盤', 'UFO が開く', (s) => use(s, 'ufo'), 0.6, { toy: 'ufo' }),
   perChips(99, 'snipe', '鉄の手甲', 'マグネットが球を投げる', (s) => use(s, 'magnet'), 20, { toy: 'magnet' }),

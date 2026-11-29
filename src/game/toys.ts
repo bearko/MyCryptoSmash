@@ -32,9 +32,9 @@ export const TOY_NAME: Record<ToyId, string> = {
   sling: 'スリングショット', inlane: 'インレーン', outlane: 'アウトレーン', kickback: 'キックバック', bumper: 'バンパー', spinner: 'スピナー', loop: 'ループ',
   ramp: 'ランプ', lanes: 'レーン', targets: 'ドロップターゲット', lock: 'ロック', mystery: 'ミステリー', multi: 'マルチボール', jackpot: 'ジャックポット',
   save: 'ボールセーブ', warp: 'ワープ', booster: 'ブースター', hole: 'ブラックホール', star: 'ゴーストスター', lights: 'ライト', zone: 'ZONE',
-  hyperloop: 'ハイパーループ', cannon: 'キャノン', gacha: 'ガチャマシン', castle: 'キャッスル', mega13: '13 球マルチボール', face: 'トーキングフェイス',
+  hyperloop: 'ハイパーループ', cannon: 'キャノン', gacha: 'ガチャマシン', castle: 'ドローブリッジ', mega13: '13 球マルチボール', face: 'ピエロヘッド',
   disc: 'スピニングディスク', hammer: 'ハンマー', crane: 'クレーン', captive: 'キャプティブボール', popup: 'ポップアップターゲット', mini: 'ミニプレイフィールド',
-  dino: 'モンスター', ufo: 'UFO', magnet: 'マグネット', moai: 'モアイターゲット',
+  dino: 'ダイノ', ufo: 'UFO', magnet: 'マグネット', moai: 'モアイターゲット',
 };
 /** 正式な名前の言いかえ（例：バンパー →「球が跳ねる丸いばね」） */
 export const TOY_GLOSS: Record<ToyId, string> = {
@@ -44,7 +44,7 @@ export const TOY_GLOSS: Record<ToyId, string> = {
   booster: '球を加速させる矢印', hole: '球を吸いこむ渦', star: '台に浮かぶ星', lights: '球が通ると灯る小さな電球', zone: '連鎖の最高潮', hyperloop: '球がぐるぐる回る光の輪',
   cannon: '球を撃ち出す大砲', gacha: '球をためて一気に吐き出す機械', castle: '跳ね橋を落とすと入れるボスの城', mega13: '球が 13 個に増える大祭り', face: 'しゃべるピエロの顔',
   disc: '球を振り回す回転盤', hammer: 'ボスが台を叩く反撃', crane: '球をつかんで運ぶ手', captive: '台に捕まった球', popup: '出たり引っこんだりする的', mini: '上にある小さな台',
-  dino: '球を食べて吐く怪物', ufo: 'ゆれる円盤', magnet: '球を引きよせる磁石', moai: '倒れる的の壁',
+  dino: '球を食べて吐く恐竜', ufo: 'ゆれる円盤', magnet: '球を引きよせる磁石', moai: '倒れる的の壁',
 };
 
 /**

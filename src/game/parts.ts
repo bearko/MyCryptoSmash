@@ -188,12 +188,12 @@ PARTS.push(
     demo: { x: T.LOCK[0], y: T.LOCK[1] + 150, vx: 0, vy: -650, kind: 'multi' },
   },
   {
-    id: 'castle', toy: 'castle', name: 'キャッスル', gloss: '跳ね橋を落とすと入れるボスの城', x: CASTLE.x, y: CASTLE.bridgeY - 30, r: 60, view: 420,
+    id: 'castle', toy: 'castle', name: 'ドローブリッジ', gloss: '跳ね橋を落とすと入れるボスの城', x: CASTLE.x, y: CASTLE.bridgeY - 30, r: 60, view: 420,
     what: 'ボスがいる間、上に城が建つ。跳ね橋に 3 回当てると下り、中へ打ちこむと城が崩れてボスに大ダメージ。',
     demo: { x: CASTLE.x + 10, y: CASTLE.bridgeY + 180, vx: 0, vy: -1300, kind: 'castle' },
   },
   {
-    id: 'face', toy: 'face', name: 'トーキングフェイス', gloss: 'しゃべるピエロの顔', x: FACE.x, y: FACE.y, r: 44, view: 360,
+    id: 'face', toy: 'face', name: 'ピエロヘッド', gloss: 'しゃべるピエロの顔', x: FACE.x, y: FACE.y, r: 44, view: 360,
     what: 'まん中のピエロの顔。目がいつも球を追う。ときどき口が開き、開いている間に入れると大当たり（BIG MOUTH）。',
     demo: { x: FACE.x, y: FACE.mouthY + 110, vx: 0, vy: -900, kind: 'face' }, tag: true,
   },
@@ -233,8 +233,8 @@ PARTS.push(
     demo: { x: MINI.x, y: MINI.y + 110, vx: 0, vy: -800 }, tag: true,
   },
   {
-    id: 'dino', toy: 'dino', name: 'モンスター', gloss: '球を食べて吐く怪物', x: DINO.x, y: DINO.y, r: 44, view: 400,
-    what: '左の下の怪物。口に入った球を 3 回かみ（かむたびに GUM）、いちばんの敵へ向けて緑の貫通で吐き出す。',
+    id: 'dino', toy: 'dino', name: 'ダイノ', gloss: '球を食べて吐く恐竜', x: DINO.x, y: DINO.y, r: 44, view: 400,
+    what: '左の下の恐竜。口に入った球を 3 回かみ（かむたびに GUM）、いちばんの敵へ向けて緑の貫通で吐き出す。',
     demo: { x: DINO.mouth[0] + 60, y: DINO.mouth[1] - 80, vx: -200, vy: 0 }, tag: true,
   },
   {
@@ -244,7 +244,7 @@ PARTS.push(
   },
   {
     id: 'magnet', toy: 'magnet', name: 'マグネット', gloss: '球を引きよせる磁石', x: MAGNET.x, y: MAGNET.y, r: 40, view: 380,
-    what: '右の下のマグネット。近くを通った球を止めて、ぐるぐる回してから投げる。開いている入口・UFO・トーキングフェイス・敵のどれかを狙う。',
+    what: '右の下のマグネット。近くを通った球を止めて、ぐるぐる回してから投げる。開いている入口・UFO・ピエロヘッド・敵のどれかを狙う。',
     demo: { x: MAGNET.x, y: MAGNET.y + 90, vx: 0, vy: -500 }, tag: true,
   },
   {

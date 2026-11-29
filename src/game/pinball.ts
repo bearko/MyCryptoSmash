@@ -637,7 +637,7 @@ export class PinballWorld extends World {
       if (this.face.t <= 0) {
         this.face.open = !this.face.open;
         this.face.t = this.face.open ? FACE.open : FACE.every;
-        if (this.face.open) this.say('OPEN WIDE!', 1, 'トーキングフェイスの口が開いた');
+        if (this.face.open) this.say('OPEN WIDE!', 1, 'ピエロヘッドの口が開いた');
       }
     }
     // 回転盤：ときどき逆回り
@@ -829,7 +829,7 @@ export class PinballWorld extends World {
       this.use('dino');
       [b.x, b.y] = DINO.mouth;
       this.dino.chomp = this.time;
-      this.say('GULP!', 2, '怪物が球を食べた');
+      this.say('GULP!', 2, 'ダイノが球を食べた');
       se('hit', 0.5, 0, 0.6);
       return true;
     }
@@ -901,7 +901,7 @@ export class PinballWorld extends World {
         c.n = n;
         this.dino.chomp = this.time;
         this.gimmick(true, DINO.x, DINO.y - 30, 0.4 * n, 'lane', 'dino');
-        this.say(`CHOMP ×${n}`, 1, '怪物がかんでいる');
+        this.say(`CHOMP ×${n}`, 1, 'ダイノがかんでいる');
         this.quake = Math.max(this.quake, 4);
         blip(150 + n * 40, 0.1, 'square', 0.07, 0.6);
       }
@@ -911,7 +911,7 @@ export class PinballWorld extends World {
         p.x = DINO.mouth[0] + 26;
         p.y = DINO.mouth[1] - 20;
         this.shootAt(this.bestTarget() ?? { x: 360, y: 300 }, 1800);
-        this.say('SPIT!', 2, '怪物が吐き出した：緑の貫通');
+        this.say('SPIT!', 2, 'ダイノが吐き出した：緑の貫通');
         this.show('radial', 0.5, '#4fe07a', p.x, p.y);
         se('blast', 0.4, 0, 1.5);
       }
@@ -2224,7 +2224,7 @@ export class PinballWorld extends World {
           this.face.t = FACE.every;
           this.face.flash = 0.6;
           this.gimmick(true, b.x, b.y, 6, 'lane', 'face');
-          this.say('BIG MOUTH!', 3, 'トーキングフェイスの口に入った');
+          this.say('BIG MOUTH!', 3, 'ピエロヘッドの口に入った');
           this.show('strobe', 0.8, '#ff6ad5', FACE.x, FACE.y);
           b.x = FACE.x; b.y = FACE.mouthY + 26;
           b.vx = rand(-300, 300);
