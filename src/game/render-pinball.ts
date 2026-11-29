@@ -3533,8 +3533,10 @@ function drawDisplay(ctx: CanvasRenderingContext2D, wd: PinballWorld, d: Display
       dmdGauge(ctx, left, y2 - gh / 2, maxW, gh, info.have / Math.max(1, info.need), info.have >= info.need ? gold : '#e5163a', t);
     }
   } else if (wd.parked === 'plunger') {
-    // 打ち出しの通路で待っている：台の番号（ボス台なら掟の名前）と「引っぱって離す」の絵
-    dmdText(ctx, wd.rule && page % 2 === 0 ? wd.rule.name : wd.bossAlive ? 'BOSS BATTLE' : `TABLE ${wd.floor}`, cx, y1, fs, wd.rule ? gold : bone, maxW);
+    // 打ち出しの通路で待っている：台の番号（ボス台なら掟の名前）と「引っぱって離す」の絵。
+    // 本物の台の待ち受けのように、台の名前「CRAZY JOKER」とも交互に（ユーザーの指定）
+    const title = wd.rule && page % 2 === 0 ? wd.rule.name : wd.bossAlive ? 'BOSS BATTLE' : Math.floor(page / 3) % 2 === 0 ? 'CRAZY JOKER' : `TABLE ${wd.floor}`;
+    dmdText(ctx, title, cx, y1, fs, wd.rule || title === 'CRAZY JOKER' ? gold : bone, maxW);
     dmdPull(ctx, cx - 26, y2, Math.min(12, d.h * 0.24), t);
   } else if (wd.gate.open) {
     dmdText(ctx, 'PYRAMID GATE', cx, y1, fs, gold, maxW);

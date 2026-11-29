@@ -1,6 +1,6 @@
 // ラストステージの始まり（ジョーカーの口上）とエンディング（ユーザーの指定）。タップで送る場面（src/ui/story.ts）。
-// 真のエンディング：ジョーカーがプレイヤーを認めてドアを開ける → 台の過去を明かす → 豪華になった台はまた注目を集め、
-// 古いゲームコーナーはレトロゲームの名所として人々に遊ばれる → 記録（プレイヤー名・かかったプレイ数・いちばん大きかった GUM）。
+// 真のエンディング：ジョーカーがプレイヤーを認めてドアを開ける → 台（Crazy Joker）の過去を明かす（人気シリーズ → ブームの終わりと
+// 会社の倒産 → 店の閉店 → 遊ぶ人を求める呪い）→ 最後の一台のうわさが広がり、閉まっていた店はレトロゲームの名所として人々に遊ばれる → 記録（プレイヤー名・かかったプレイ数・いちばん大きかった GUM）。
 // 通常のエンディング（ジョーカーでないままノルマ 10 を納めた）：扉は開くが、台は古ぼけたままで話題にはならない。
 // 短い場面のあと、記録と「台を完成させれば……」のヒント。スキルツリーを持って最初からやり直す。
 
@@ -11,7 +11,7 @@ import { fillLine, normalLine } from '../game/clown-lines';
 import { FINAL_FLOORS, FINAL_TIME } from '../game/final';
 import { FINAL_TRIES } from '../game/quota';
 import { CLOWN_NAME, clownArt } from '../game/toys';
-import { STORY_SCENES } from './intro';
+import { STORY_SCENES, machine } from './intro';
 import { tag } from './kit';
 import { openStory, type Beat } from './story';
 
@@ -22,22 +22,22 @@ const joker = `<div class="float-clown joker-form"><img src="${clownArt(4)}" alt
 /** ラストステージとエンディングの場面（CSS で描く） */
 const SCENES: Record<string, string> = {
   ...STORY_SCENES,
-  jtable: `<div class="idoor shut"><i></i></div><div class="machine golden"><i class="bb"></i><i class="pf"></i><i class="legs"></i></div><i class="dust"></i>${joker}`,
-  past: `<div class="cabs"><i></i><i></i><i></i></div><div class="machine golden"><i class="bb"></i><i class="pf"></i><i class="legs"></i></div>
+  jtable: `<div class="idoor shut"><i></i></div>${machine('golden')}<i class="dust"></i>${joker}`,
+  past: `<div class="cabs"><i></i><i></i><i></i></div>${machine('golden')}
     <div class="crowd kids"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="sc-cap">むかし</p>`,
-  empty: `<div class="cabs"><i></i><i></i><i></i></div><div class="machine cursed"><i class="bb"></i><i class="pf"></i><i class="legs"></i></div><i class="dust"></i><i class="web"></i><p class="sc-cap">それから</p>`,
+  empty: `<div class="cabs"><i></i><i></i><i></i></div>${machine('cursed')}<i class="dust"></i><i class="web"></i><p class="sc-cap">それから</p>`,
   later: `<i class="sky-stars"></i><div class="shopfront lit"><div class="sign"><b>G</b><b>A</b><b>M</b><b>E</b></div><div class="door open"><i></i></div></div>
     <div class="crowd"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="road"></div>`,
   record: `<i class="rays"></i>${joker}`,
   // 通常のエンディング：開いた扉と古ぼけた台（夜の路地は導入の street を暗くして使う）
-  ndoor: `<div class="idoor"><i></i></div><div class="machine"><i class="bb"></i><i class="pf"></i><i class="legs"></i></div><i class="dust"></i>`,
+  ndoor: `<div class="idoor"><i></i></div>${machine()}<i class="dust"></i>`,
 };
 const clownAt = (tier: number): string => `<div class="float-clown"><img src="${clownArt(tier)}" alt=""></div>`;
 
 /** ラストステージの始まり：ジョーカーが最後のショーを告げる */
 export function openFinalIntro(root: HTMLElement, save: Save, done: () => void): void {
   const beats: Beat[] = [
-    { sc: 'jtable', who: 'ジョーカー', text: '……{name}。よくぞここまで、この台を育ててくれた。', fx: 'clown' },
+    { sc: 'jtable', who: 'ジョーカー', text: '……{name}。よくぞここまで、この Crazy Joker を育ててくれた。', fx: 'clown' },
     { sc: 'jtable', who: 'ジョーカー', text: `最後のショーを始めよう。この台に巣くったボスども――${FINAL_FLOORS.length} 体が、順に出てくる。` },
     { sc: 'jtable', who: 'ジョーカー', text: `${FINAL_TIME} 秒で全部倒せば、扉を開けてやる。挑めるのは ${FINAL_TRIES} 回まで。ボスが替わるたびに、そのボスの掟がかかるぞ。` },
     { sc: 'jtable', who: 'ジョーカー', text: '……おまえとなら勝てる。いくぞ、相棒。' },
@@ -58,11 +58,13 @@ export function openEnding(root: HTMLElement, save: Save, done: () => void): voi
   const beats: Beat[] = [
     { sc: 'jtable', who: 'ジョーカー', text: '……見事だ、{name}。おまえの勝ちだ。', fx: 'clown' },
     { sc: 'jtable', who: 'ジョーカー', text: '約束どおり、扉を開けよう。', fx: 'open' },
-    { sc: 'past', who: 'ジョーカー', text: 'この台はな、昔は町いちばんの人気者だった。小銭をにぎった子どもらが、毎日行列を作ったもんさ。' },
-    { sc: 'past', who: 'ジョーカー', text: '俺はこの台に宿る道化。みんなの歓声を浴びて、ジョーカーとして光っていた。' },
-    { sc: 'empty', who: 'ジョーカー', text: 'やがて新しい遊びが増えて、だれも来なくなった。仕掛けは一つずつ外され、俺もただのピエロまで落ちぶれた。' },
-    { sc: 'jtable', who: 'ジョーカー', text: '閉じこめて悪かったな。……台を育ててくれる遊び手を、ずっと待ってたんだ。' },
-    { sc: 'later', text: 'それから――。豪華になった台のうわさは町じゅうに広がり、古いゲームコーナーはレトロゲームの名所として、また大勢の人でにぎわうようになった。', fx: 'cheer' },
+    { sc: 'past', who: 'ジョーカー', text: 'Crazy Joker はな、昔はどこの店にもあった人気のシリーズだ。子どもも大人も、台の前に行列を作ったもんさ。' },
+    { sc: 'past', who: 'ジョーカー', text: '俺はその看板の道化。台の頭で、みんなの歓声を浴びて光っていた。' },
+    { sc: 'empty', who: 'ジョーカー', text: 'だがピンボールのブームは去り、作った会社もつぶれた。壊れた仕掛けは直せず外され、台は一台、また一台と消えた。' },
+    { sc: 'empty', who: 'ジョーカー', text: 'この店もずいぶん前に閉まった。遊ばれないまま思い出だけが残って……気づけば、遊び手を呼ぶ呪いになっていた。' },
+    { sc: 'jtable', who: 'ジョーカー', text: '閉じこめて悪かったな。……もう一度だれかに、本気で遊んでほしかったんだ。' },
+    { sc: 'later', text: 'それから――。最後の一台の Crazy Joker のうわさは、町じゅうに広がった。', fx: 'cheer' },
+    { sc: 'later', text: '閉まっていた店は開け直され、レトロゲームの名所として、老若男女でにぎわうようになった。' },
     { sc: 'later', who: 'ジョーカー', text: 'また遊びに来いよ、{name}。……いつでも待ってるぜ、相棒。' },
     { sc: 'record', text: '', extra: record },
   ];
@@ -87,7 +89,7 @@ export function openNormalEnding(root: HTMLElement, save: Save, done: () => void
   const scenes = { ...SCENES, ndoor: SCENES.ndoor + clownAt(tier), nrecord: `<i class="rays"></i>${clownAt(tier)}` };
   const beats: Beat[] = [
     { sc: 'ndoor', who, text: normalLine('door', tier, { name: save.name }), fx: 'open' },
-    { sc: 'street', text: '扉の外は、いつもの夜の路地だった。振り返ると、古いゲームコーナーは暗いまま。だれも気にとめない。' },
+    { sc: 'street', text: '扉の外は、いつもの夜の路地だった。振り返ると、閉まった店は暗いまま。だれも気にとめない。' },
     { sc: 'ndoor', who, text: normalLine('hint', tier, { name: save.name }), fx: 'clown' },
     { sc: 'nrecord', text: '', extra: record },
   ];

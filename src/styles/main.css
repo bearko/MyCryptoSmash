@@ -385,10 +385,15 @@ html.calm .sc-room.shut .machine { animation-name: rmWakeCalm; }
 .sc-street .door-voice { white-space: nowrap; }
 .machine { height: 34%; }
 .machine .bb { position: absolute; left: 6%; right: 6%; top: -34%; height: 32%; border-radius: 10px 10px 4px 4px; background: linear-gradient(180deg, #2a1a40, #120a20); border: 3px solid #4a3a20; display: grid; place-items: center; box-shadow: 0 0 24px rgba(255, 106, 213, 0.25); }
-.machine .bb::before { content: 'PINBALL'; font-family: var(--display); font-size: clamp(12px, 4vw, 20px); color: #ffd23f; text-shadow: 0 0 10px #ff8f2e; animation: stNeon 3.1s steps(1) infinite; }
+/* 台の頭の看板「CRAZY JOKER」（ピンボールの名前。ユーザーの指定）。切れた管の字（.x）は暗く、ジョーカー（golden）のときだけ全部灯る */
+.machine .bb { align-content: center; gap: 2px; }
+.machine .bb .cj { display: block; font-family: var(--display); line-height: 1; letter-spacing: 0.06em; white-space: nowrap; color: #ffd23f; text-shadow: 0 0 10px #ff8f2e; font-size: clamp(9px, 2.6vw, 13px); }
+.machine .bb .cj.big { font-size: clamp(14px, 4.6vw, 24px); animation: stNeon 3.1s steps(1) infinite; }
+.machine .bb .x { color: transparent; -webkit-text-stroke: 1px rgba(255, 210, 63, 0.28); text-shadow: none; }
 .machine .pf { transform: perspective(420px) rotateX(38deg); transform-origin: 50% 100%; }
 .machine.cursed .bb { border-color: #6a1020; box-shadow: 0 0 30px rgba(255, 40, 60, 0.5); }
-.machine.cursed .bb::before { content: 'CURSED'; color: #ff4f5e; text-shadow: 0 0 12px #ff0020; }
+.machine.cursed .bb .cj { color: #ff4f5e; text-shadow: 0 0 12px #ff0020; }
+.machine.cursed .bb .x { color: transparent; -webkit-text-stroke: 1px rgba(255, 79, 94, 0.3); text-shadow: none; }
 /* 導入：台の盤面は、はじめの台の写真（src/ui/table-shot.ts がその場で描いて --pf-shot に入れる）。台の形の縦横で、奥へ倒す */
 .story.real-table .machine .pf { top: auto; height: auto; aspect-ratio: 720 / 1280; border-radius: 6px; background: var(--pf-shot) center / 100% 100% no-repeat, #0d0508; }
 .story.real-table .machine .pf::before { content: none; }
@@ -401,7 +406,7 @@ html.calm .sc-room.shut .machine { animation-name: rmWakeCalm; }
 .machine.golden .pf { border-color: #ffd23f; background: linear-gradient(180deg, #2a2050, #120c30); box-shadow: 0 0 60px rgba(255, 210, 63, 0.5), inset 0 0 26px rgba(255, 210, 63, 0.35); }
 .machine.golden .pf::before { background-image: radial-gradient(circle at 20% 25%, #ffd23f 5px, transparent 6px), radial-gradient(circle at 75% 30%, #ff6ad5 5px, transparent 6px), radial-gradient(circle at 50% 55%, #3fd0ff 5px, transparent 6px), radial-gradient(circle at 30% 75%, #4fe07a 5px, transparent 6px), radial-gradient(circle at 70% 70%, #ff8f2e 5px, transparent 6px); animation-duration: 0.5s; }
 .machine.golden .bb { border-color: #ffd23f; box-shadow: 0 0 34px rgba(255, 210, 63, 0.6); }
-.machine.golden .bb::before { content: 'JOKER'; color: #fff; text-shadow: 0 0 8px #ffd23f, 0 0 18px #ff2ea6; animation: none; }
+.machine.golden .bb .cj, .machine.golden .bb .x { -webkit-text-stroke: 0; color: #fff; text-shadow: 0 0 8px #ffd23f, 0 0 18px #ff2ea6; animation: none; }
 .st-sc.opened .idoor { box-shadow: 0 0 90px 20px rgba(255, 230, 160, 0.7); }
 .st-sc.opened .idoor i { transform: perspective(300px) rotateY(-75deg); transition: transform 1.2s cubic-bezier(0.3, 0.8, 0.3, 1); }
 .st-sc.opened::after { content: ''; position: absolute; left: 0; bottom: 20%; width: 60%; height: 60%; background: radial-gradient(ellipse at 15% 70%, rgba(255, 230, 160, 0.4), transparent 60%); pointer-events: none; animation: limIn 1.2s ease-out; }

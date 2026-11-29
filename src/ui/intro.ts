@@ -3,7 +3,9 @@
 // ④ 暗い部屋に案内される。扉は見ている人の背後にあり、背後から差しこむ光が床に四角く落ち、その中に自分の影が台の方へ伸びている
 // ⑤ 突然、扉が閉まる：扉は描かず、四角い光が細くなって消えることで閉まったと分かる（バタンという音とゆれ）。
 //    部屋が一瞬まっくらになり、ピンボールの台の光だけが闇の中にぼんやり浮かび上がる（story.ts の slam・main.css の .sc-room）
-// ⑥ 呪われたピンボールと入金口の説明（闇のまま、台が赤く光る。場面は暗転のまま重ねて切りかえる：soft）。
+// ⑥ 呪われたピンボール「Crazy Joker」と入金口の説明（闇のまま、台が赤く光る。場面は暗転のまま重ねて切りかえる：soft）。
+// 台の経緯（ユーザーの指定）：ピエロが看板の、昔の人気シリーズ。ブームが去り、作った会社が倒産して台は減り、置いてあった店も
+// ずいぶん前に閉店。遊ばれないまま思い出だけが残り、遊ぶ人を求める呪いのピンボールになった。過去はエンディングで明かす。
 // 絵は CSS（と光と影の SVG）とピエロの絵と、はじめの台の写真（table-shot.ts。その場で描く）。プレイヤー自身のセリフと性格はない。
 
 import type { Save } from '../core/save';
@@ -33,6 +35,13 @@ export const BEAM = `<div class="beam" aria-hidden="true"><svg viewBox="0 0 100 
   </g>
 </svg></div>`;
 
+/**
+ * 台（ピンボール「Crazy Joker」。ユーザーの指定）。頭の看板は CRAZY JOKER のネオン。R と K の管は切れていて暗く、
+ * golden（ジョーカーに戻ったあと・昔の姿）のときだけ全部灯る（main.css の .bb）
+ */
+export const machine = (cls = ''): string =>
+  `<div class="machine${cls ? ` ${cls}` : ''}"><i class="bb" aria-label="Crazy Joker"><span class="cj"><b>C</b><b class="x">R</b><b>A</b><b>Z</b><b>Y</b></span><span class="cj big"><b>J</b><b>O</b><b class="x">K</b><b>E</b><b>R</b></span></i><i class="pf"></i><i class="legs"></i></div>`;
+
 /** 場面の背景（CSS で描く） */
 export const STORY_SCENES = {
   street: `<i class="sky-stars"></i><i class="moon"></i><div class="town"><i></i><i></i><i></i><i></i></div>
@@ -40,22 +49,22 @@ export const STORY_SCENES = {
     <div class="lamp"><i></i></div><div class="road"></div>`,
   shop: `<div class="cabs"><i></i><i></i><i></i><i></i><i></i></div><i class="dust"></i>
     <div class="float-clown"><img src="${clownArt(0)}" alt=""></div>`,
-  room: `<i class="rm-floor"></i>${BEAM}<i class="rm-halo"></i><div class="machine"><i class="bb"></i><i class="pf"></i><i class="legs"></i></div><i class="rm-dark"></i><i class="dust"></i>`,
-  table: `<i class="rm-floor"></i><i class="rm-halo cursed"></i><div class="machine cursed"><i class="bb"></i><i class="pf"></i><i class="legs"></i></div><i class="dust"></i>
+  room: `<i class="rm-floor"></i>${BEAM}<i class="rm-halo"></i>${machine()}<i class="rm-dark"></i><i class="dust"></i>`,
+  table: `<i class="rm-floor"></i><i class="rm-halo cursed"></i>${machine('cursed')}<i class="dust"></i>
     <div class="float-clown"><img src="${clownArt(0)}" alt=""></div>`,
 };
 
 export const INTRO_BEATS: Beat[] = [
-  { sc: 'street', text: '帰り道。路地の奥の、古いゲームコーナーの前を通りかかった。' },
+  { sc: 'street', text: '帰り道。路地の奥の、とっくに閉店したゲームコーナーに、明かりがひとつ灯っていた。' },
   { sc: 'street', who: '？？？', text: '……おーい……そこのお客さん……こっちだよ……', fx: 'voice' },
-  { sc: 'shop', who: 'ピエロ', text: 'へへっ……いらっしゃい、お客さん。こんな店に客なんて、何年ぶりだろうねえ。', fx: 'clown' },
+  { sc: 'shop', who: 'ピエロ', text: 'へへっ……いらっしゃい、お客さん。この店が閉まってから、客なんて何年ぶりだろうねえ。', fx: 'clown' },
   { sc: 'shop', who: 'ピエロ', text: 'ところで、お客さんの名前は？', ask: true },
-  { sc: 'shop', who: 'ピエロ', text: '{name}、いい名前だ。……とっておきの台があるんだ。奥へどうぞ。' },
-  { sc: 'room', text: '案内されたのは、窓のない暗い部屋。古いピンボール台が一台だけ、ぼんやり光っている。' },
+  { sc: 'shop', who: 'ピエロ', text: '{name}、いい名前だ。……とっておきの一台があるんだ。奥へどうぞ。' },
+  { sc: 'room', text: '窓のない暗い部屋に、古いピンボールが一台。かすれた看板に「Crazy Joker」の文字。' },
   { sc: 'room', text: '――背後でドアが閉まった。……開かない。', fx: 'slam' },
-  { sc: 'table', soft: true, who: 'ピエロ', text: 'へへっ。ようこそ、呪われた台へ。ここから出たけりゃ、この台で GUM を稼いで「入金口」に納めな。', fx: 'clown' },
-  { sc: 'table', who: 'ピエロ', text: 'ノルマは 3 プレイ以内。納められなけりゃ……稼いだものは全部、この台がいただく。' },
-  { sc: 'table', who: 'ピエロ', text: '稼いで、仕掛けを足して、台を育ててくれりゃ……出してやってもいいぜ、{name}。' },
+  { sc: 'table', soft: true, who: 'ピエロ', text: 'へへっ。ようこそ、Crazy Joker へ。遊び手を待ちすぎて、呪われちまったピンボールさ。', fx: 'clown' },
+  { sc: 'table', who: 'ピエロ', text: '出たけりゃ、こいつで GUM を稼いで「入金口」に納めな。3 プレイで足りなけりゃ……全部こいつがいただく。' },
+  { sc: 'table', who: 'ピエロ', text: '仕掛けを足して、こいつを昔みたいににぎやかにしてくれりゃ……出してやってもいいよ、{name}。' },
 ];
 
 export function openIntro(root: HTMLElement, save: Save, done: () => void): void {

@@ -181,6 +181,35 @@ function paintArt(g: CanvasRenderingContext2D, o: BoardOpts, rnd: () => number):
     g.fill();
   }
 
+  // --- 天幕の下に、台の名前「CRAZY JOKER」を大きく弧にして描く（ユーザーの指定。絵の層なので、段階が低いほどはがれてかすれる）
+  g.save();
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.font = "58px 'Bangers', 'Dela Gothic One', sans-serif";
+  const title = 'CRAZY JOKER';
+  const R = 520;
+  const ws = [...title].map((c) => g.measureText(c).width + 3);
+  const total = ws.reduce((a, b) => a + b, 0);
+  let ang = -total / R / 2;
+  for (let i = 0; i < title.length; i += 1) {
+    const a = ang + ws[i] / R / 2;
+    ang += ws[i] / R;
+    if (title[i] === ' ') continue;
+    g.save();
+    g.translate(MID + Math.sin(a) * R, 205 + R - Math.cos(a) * R);
+    g.rotate(a);
+    g.lineJoin = 'round';
+    g.lineWidth = 9;
+    g.strokeStyle = 'rgba(11,10,16,0.7)';
+    g.strokeText(title[i], 0, 0);
+    g.fillStyle = 'rgba(229,22,58,0.55)';
+    g.fillText(title[i], 3, 4);
+    g.fillStyle = i < 5 ? 'rgba(244,239,228,0.62)' : 'rgba(255,210,31,0.66)';
+    g.fillText(title[i], 0, 0);
+    g.restore();
+  }
+  g.restore();
+
   // --- 円形の舞台（まん中）：おがくずの輪・金のふち・星
   const [gx, gy] = T.GATE;
   g.fillStyle = 'rgba(11,10,16,0.35)';
@@ -389,7 +418,7 @@ function paintArt(g: CanvasRenderingContext2D, o: BoardOpts, rnd: () => number):
     }
   }
 
-  // --- リボンの看板（台のロゴ）
+  // --- リボンの看板（台のロゴ「CRAZY JOKER」。このピンボールの名前。ユーザーの指定）
   const [lx, ly] = T.LOGO;
   g.fillStyle = 'rgba(0,0,0,0.4)';
   g.beginPath();
@@ -409,17 +438,17 @@ function paintArt(g: CanvasRenderingContext2D, o: BoardOpts, rnd: () => number):
   g.rotate(-0.04);
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  g.font = "13px 'Bangers', 'Dela Gothic One', sans-serif";
-  g.fillStyle = 'rgba(244,239,228,0.8)';
-  g.fillText('MY CRYPTO', 0, -13);
+  g.font = "16px 'Bangers', 'Dela Gothic One', sans-serif";
+  g.fillStyle = 'rgba(244,239,228,0.85)';
+  g.fillText('CRAZY', 0, -14);
   g.font = "30px 'Bangers', 'Dela Gothic One', sans-serif";
   g.lineWidth = 5;
   g.strokeStyle = INK;
-  g.strokeText('SMASH', 0, 9);
+  g.strokeText('JOKER', 0, 9);
   g.fillStyle = BLOOD;
-  g.fillText('SMASH', 2, 11);
+  g.fillText('JOKER', 2, 11);
   g.fillStyle = TICKET;
-  g.fillText('SMASH', 0, 9);
+  g.fillText('JOKER', 0, 9);
   g.restore();
 }
 
