@@ -37,8 +37,10 @@ export const TABLE_W = T.TW;
 /** G・U・M を全部点けたときの大当たり（本編。的 1 体ぶんの GUM の何倍か） */
 export const LANE_JACKPOT = 24;
 export const TABLE_H = T.TH;
-/** 1 回のプレイの長さ（秒）。ピラミッドに入っている間は止まる */
-export const PIN_TIME = 40;
+/** 1 回のプレイのはじめの長さ（秒。打ち出して球が通路を出た瞬間から数える。ユーザーの指定）。ピラミッドに入っている間は止まる */
+export const PIN_TIME = 10;
+/** 時間を減らす Limited を重ねても、1 回のプレイはこれより短くしない（秒） */
+export const PIN_TIME_MIN = 4;
 /** 坂の重さ（下向きの加速） */
 const GRAVITY = 1150;
 /** 傾けたときに球を曲げる力（坂の重さより弱い：少し曲げるだけ） */
@@ -435,7 +437,7 @@ export class PinballWorld extends World {
   use(k: string, n = 1): void { this.pstat.uses[k] = (this.pstat.uses[k] ?? 0) + n; }
 
   override resize(): void { this.w = T.TW; this.h = T.TH; }
-  override get runTime(): number { return (this.final ? FINAL_TIME : PIN_TIME) + this.mods.extraTime; }
+  override get runTime(): number { return Math.max(PIN_TIME_MIN, (this.final ? FINAL_TIME : PIN_TIME) + this.mods.extraTime); }
   override calcStats(): Stats {
     const st = super.calcStats();
     this.mods = totalsOf((this.save.equip ?? []).filter((id) => id !== this.offExt), this.save.limited ?? []);

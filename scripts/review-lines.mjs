@@ -213,7 +213,7 @@ if (want('tutorial')) {
         await launch();
         await sleep(1500);
         plays += 1;
-        await add('プレイ中（40 秒。ここでは早送り）', { play: true });
+        await add('プレイ中（10 秒。ここでは早送り）', { play: true });
         await ev(() => { __smash.pinball.runLeft = 0.3; });
         await sleep(2500);
         continue;
@@ -361,11 +361,11 @@ if (report.tutorial.length) {
     const real = Math.max(0, s.at - prev);
     // 読む時間は、前の場面と違うセリフのときだけ
     const fresh = s.coach && (!i || report.tutorial[i - 1].coach !== s.coach);
-    const est = (s.play ? 40 : 0) + (fresh ? readSec(s.coach) : 0) + Math.min(real, 6);
+    const est = (s.play ? 10 : 0) + (fresh ? readSec(s.coach) : 0) + Math.min(real, 6);
     total += est;
     return `<tr><td class="c">${i + 1}</td><td><b>${esc(s.kind)}</b>${s.coach ? `<p class="say${fresh ? '' : ' same'}">${esc(s.coach)}</p>` : ''}</td><td class="c">${est.toFixed(0)} 秒</td><td><img loading="lazy" src="${s.img}" alt=""></td></tr>`;
   }).join('');
-  sec('tutorial', 'チュートリアルの流れ', `<p class="note">場面 ${report.tutorial.length}・目安の合計 <b>約 ${Math.round(total / 60)} 分 ${Math.round(total % 60)} 秒</b>（導入をのぞく）。目安＝読む時間（1 秒 6 文字。前と同じセリフはうすく、数えない）＋操作と演出（実測、6 秒まで）＋プレイ 40 秒。ここでは球を打たずに早送りしたので、3 プレイで 50 GUM に届かず「おまけ」の流れになっている。</p>
+  sec('tutorial', 'チュートリアルの流れ', `<p class="note">場面 ${report.tutorial.length}・目安の合計 <b>約 ${Math.round(total / 60)} 分 ${Math.round(total % 60)} 秒</b>（導入をのぞく）。目安＝読む時間（1 秒 6 文字。前と同じセリフはうすく、数えない）＋操作と演出（実測、6 秒まで）＋プレイ 10 秒。ここでは球を打たずに早送りしたので、3 プレイで 50 GUM に届かず「おまけ」の流れになっている。</p>
     <table class="flow"><thead><tr><th>#</th><th>場面・ピエロの案内</th><th>目安</th><th>画面</th></tr></thead><tbody>${rows}</tbody></table>`);
 }
 if (report.intro.length) {

@@ -39,7 +39,7 @@ BearkoGames.init({ game: 'smash', version, chat: { layout: 'float', button: fals
 - `chat: { layout: 'float', button: false }`：**PC の右側のドックも、右下の 💬 も出さない**。ホーム画面の「チャット」と、設定のシートの「チャット」から窓を開く（`openChat()`。どちらも SDK が読めたときだけ出る。`platformOn()`）
 - 理由：台が画面いっぱい（PC は 3 列）で、右のドックはラボの列を、右下の 💬 は打ち出しの通路を隠す
 - **プレイ中は隠す**：打ち出してから RESULT までの間 `chat.setVisible(false)`、遊んでいないときに `setVisible(true)`（`setPlaying()`。`main.ts` の毎コマの見回りから、変わったときだけ呼ぶ）。ホーム画面に戻っている間は、プレイの途中でも出す
-- 時間は止めない（40 秒のプレイ中は窓を開けない）
+- 時間は止めない（プレイ中は窓を開けない）
 - 知らせ（アチーブメントなど）は画面の上、上の帯（GUM・時間・設定。約 60px）の下に出す（`toast: 'top'`・`toastOffset: 64`）。下は打ち出しの手元とフッター
 - **導入・口上・エンディング**（`#app > .story`。暗い画面で見せる場面）の間も隠す
 

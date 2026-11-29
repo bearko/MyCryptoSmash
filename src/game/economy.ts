@@ -184,8 +184,9 @@ export function bossHp(floor: number): number {
  * 掛けると最後の額（基本額 × 倍率）がそのまま同じ割合になる。発表の「基本額 × 倍率 ＝ 最後の額」も崩れない。
  * はじめての人（新しいセーブ・スキルツリーなし）の自動プレイで、ノルマ 1（200）を 3 プレイ以内に納められるのが 7 割ほどになる値
  * （マレットのレベル・重ね・枠を広げる品を入れたあとに測った。docs/GAME_DESIGN.md の「数値の合わせ」）
+ * 1 プレイを 40 秒から 10 秒にしたとき（ユーザーの指定）、1 プレイの稼ぎがおよそ同じになるよう 0.5 から 4 倍にした
  */
-export const GUM_RATE = 0.5;
+export const GUM_RATE = 2;
 export function enemyGum(floor: number, tier: number): number {
   return 2 * GUM_RATE * 1.24 ** (floor - 1) * (1 + 0.15 * tier);
 }

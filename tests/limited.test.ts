@@ -91,9 +91,9 @@ describe('選んだその場で一度だけ効く札', () => {
     const s = partsSave(cat.heroes[0].id);
     pickLimited(s, 5503);
     s.emblems = 9;
-    const r = pickLimited(s, 5556); // 時間 +6・ボールセーブなし
+    const r = pickLimited(s, 5556); // 時間 +1.5・ボールセーブなし
     expect(r.notes[0]).toContain('2 回');
-    expect(totalsOf([], s.limited).extraTime).toBe(12);
+    expect(totalsOf([], s.limited).extraTime).toBe(3);
     expect(s.quota.doubleNext).toBe(0);
   });
 });

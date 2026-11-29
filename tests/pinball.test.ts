@@ -268,10 +268,18 @@ describe('ピンボール', () => {
     expect(w.save.pinDeepest).toBe(2);
     expect(w.save.floorBest).toEqual({}); // ピラミッドの記録には入らない
   });
-  it('40 秒でプレイが終わる', () => {
+  it('10 秒でプレイが終わる', () => {
     const w = make();
-    for (let i = 0; i < 41 * 20; i += 1) w.step(1 / 20);
+    expect(w.runTime).toBe(10);
+    for (let i = 0; i < 9 * 20; i += 1) w.step(1 / 20);
+    expect(w.phase).toBe('play');
+    for (let i = 0; i < 2 * 20; i += 1) w.step(1 / 20);
     expect(w.phase).toBe('over');
+  });
+  it('時間を減らす Limited を重ねても 4 秒より短くならない', () => {
+    const w = make();
+    w.mods.extraTime = -9;
+    expect(w.runTime).toBe(4);
   });
 
   describe('ピンボールのスキル', () => {

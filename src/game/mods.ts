@@ -245,7 +245,7 @@ export function totalsOf(equip: number[], limited: number[]): ModTotals {
   t.insurance = Math.min(0.3, t.insurance);
   t.kickRelit = Math.min(0.8, t.kickRelit);
   t.flipperLen = Math.max(-0.2, Math.min(0.16, t.flipperLen));
-  t.extraTime = Math.max(-12, t.extraTime);
+  t.extraTime = Math.max(-3, t.extraTime);
   t.comboCore = Math.max(-0.6, t.comboCore);
   t.zoneSlow = Math.min(1, t.zoneSlow);
   t.curse = Math.min(4, t.curse);

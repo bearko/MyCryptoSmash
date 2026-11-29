@@ -50,7 +50,7 @@ function helpHtml(): string {
   const cell = (k: 'green' | 'red' | 'blue', word: string, key: string, say: string): string =>
     `<li class="hp-cell" data-k="${k}" aria-label="${say}"><div class="hp-pic">${PHONE}${k === 'green' ? `<i class="hp-finger"></i>` : k === 'blue' ? '<i class="hp-wave"></i>' : ''}</div><p>${atk(k)}<b>${word}</b></p>${pc ? `<kbd>${key}</kbd>` : ''}</li>`;
   return `<ul class="hp-cells">
-      ${cell('green', '引っぱる', 'DRAG', '押して下へ引っぱり、離すと打ち出す。打ち出すと 40 秒のプレイが始まる')}
+      ${cell('green', '引っぱる', 'DRAG', '押して下へ引っぱり、離すと打ち出す。打ち出すと 10 秒のプレイが始まる')}
       ${cell('red', '傾ける', 'W A S D', '傾けた向きへ球が少し曲がる')}
       ${cell('blue', '振る', 'SPACE', '台を揺らして、球を振った向きへ飛ばす')}
     </ul>

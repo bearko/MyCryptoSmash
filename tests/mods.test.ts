@@ -82,10 +82,10 @@ describe('台の改造（エクステンション・Limited）', () => {
     expect(texts).toContain('SPARE SAVE!');
     expect(w.drains).toBe(0);
   });
-  it('Limited：1 プレイの時間がのびる（+6）・G が点いた状態で始まる（−3 秒）', () => {
+  it('Limited：1 プレイの時間がのびる（+1.5）・G が点いた状態で始まる（−1 秒）', () => {
     const w = make([], [5556, 5598]);
-    expect(w.runTime).toBe(43);
-    expect(w.runLeft).toBe(43);
+    expect(w.runTime).toBe(10.5);
+    expect(w.runLeft).toBe(10.5);
     expect(w.lanes[0].lit).toBe(true);
   });
   it('Limited の通り道のライトのごほうび ×2 は、プレイのあとの発表でライトの行に掛かる', () => {
