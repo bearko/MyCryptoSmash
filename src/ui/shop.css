@@ -234,7 +234,8 @@ html[data-clown='0'] .sh-clown img { filter: grayscale(0.6) brightness(0.8) drop
   border: 3px solid var(--k-blood); outline: 1px solid var(--k-blood); outline-offset: 2px; rotate: -12deg; opacity: 0.8;
 }
 .sh-item.sold.just .sold-sign { animation: k-stamp 0.6s var(--k-snap) both; animation-fill-mode: backwards; }
-.sh-empty { align-self: center; font: 400 var(--k-t-l) / 1 var(--k-en); letter-spacing: 0.1em; color: var(--k-dim); }
+/* 品切れ：次のノルマを納めると入荷する（売り切れではない） */
+.sh-empty { align-self: center; font: 400 var(--k-t-m) / 1 var(--k-body); letter-spacing: 0.1em; color: var(--k-dim); }
 
 /* リロール：舞台の袖のレバー（GUM で払う） */
 .sh-reroll {

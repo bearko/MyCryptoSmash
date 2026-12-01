@@ -43,7 +43,7 @@ export const TOY_GLOSS: Record<ToyId, string> = {
   lock: '球をためておく穴', mystery: '何が起きるかわからない穴', multi: '球が増える', jackpot: '大当たり', save: '落ちた球が戻ってくる', warp: '別の場所へ飛ばす穴',
   booster: '球を加速させる矢印', hole: '球を吸いこむ渦', star: '台に浮かぶ星', lights: '球が通ると灯る小さな電球', zone: '連鎖の最高潮', hyperloop: '球がぐるぐる回る光の輪',
   cannon: '球を撃ち出す大砲', gacha: '球をためて一気に吐き出す機械', castle: '跳ね橋を落とすと入れるボスの城', mega13: '球が 13 個に増える大祭り', face: 'しゃべるピエロの顔',
-  disc: '球を振り回す回転盤', hammer: 'ボスが台を叩く反撃', crane: '球をつかんで運ぶ手', captive: '台に捕まった球', popup: '出たり引っこんだりする的', mini: '上にある小さな台',
+  disc: '球を振り回す回転盤', hammer: '台を叩く大きな木づち', crane: '球をつかんで運ぶ手', captive: '台に捕まった球', popup: '出たり引っこんだりする的', mini: '上にある小さな台',
   dino: '球を食べて吐く恐竜', ufo: 'ゆれる円盤', magnet: '球を引きよせる磁石', moai: '倒れる的の壁',
 };
 

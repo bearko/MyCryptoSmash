@@ -309,6 +309,8 @@ button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 .sc-street .sign { position: absolute; left: 8%; right: 8%; top: -16%; height: 30%; display: flex; justify-content: center; align-items: center; gap: 6%; border-radius: 8px; background: #12081a; border: 2px solid #5a2a60; }
 .sc-street .sign b { font-family: var(--display); font-weight: 400; font-size: clamp(20px, 7vw, 34px); color: #ff6ad5; text-shadow: 0 0 10px #ff2ea6, 0 0 22px #ff2ea6; animation: stNeon 2.6s steps(1) infinite; }
 .sc-street .sign b:nth-child(2) { animation-delay: 0.7s; } .sc-street .sign b:nth-child(3) { animation-duration: 1.7s; } .sc-street .sign b:nth-child(4) { animation-delay: 1.3s; }
+/* とっくに閉店した店：A の管は切れたまま（灯っているのは残りの字だけ。開け直した店 .sc-later では全部灯る） */
+.sc-street .sign b:nth-child(2) { animation: none; color: #5a2a60; text-shadow: none; }
 @keyframes stNeon { 0%, 100% { opacity: 1; } 47% { opacity: 1; } 48% { opacity: 0.2; text-shadow: none; } 52% { opacity: 1; } 70% { opacity: 0.3; text-shadow: none; } 72% { opacity: 1; } }
 .sc-street .door { position: absolute; left: 36%; right: 36%; bottom: 0; height: 62%; background: #050308; border: 2px solid #3a2240; border-bottom: 0; overflow: hidden; }
 .sc-street .door i { position: absolute; inset: 20% 15% 0; background: radial-gradient(ellipse at 50% 80%, rgba(255, 106, 213, 0.35), transparent 70%); animation: jkAura 2.4s ease-in-out infinite; }

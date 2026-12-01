@@ -204,7 +204,7 @@ export function initShop(page: HTMLElement, save: Save, hooks: ShopHooks): Shop 
           <div class="sh-back"><i class="sh-rays"></i><i class="sh-web"></i></div>
           <div class="sh-tiers">
             <section class="sh-tier hang" data-tier="gimmick" data-row="1" style="--row:1;--n:${Math.max(3, toys.length)}">
-              <div class="sh-goods">${toys.length ? toys.map(toyItem).join('') : '<span class="sh-empty">SOLD OUT</span>'}</div>
+              <div class="sh-goods">${toys.length ? toys.map(toyItem).join('') : '<span class="sh-empty">入荷待ち</span>'}</div>
               <button class="sh-help" data-k="help:gimmick" aria-label="説明"></button>
             </section>
             <section class="sh-tier" data-tier="ext" data-row="2" style="--row:2;--n:${Math.max(3, rowA.length)}">

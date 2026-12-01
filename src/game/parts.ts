@@ -208,7 +208,7 @@ PARTS.push(
     demo: { x: T.LOCK[0], y: T.LOCK[1] + 150, vx: 0, vy: -650, kind: 'mega13' },
   },
   {
-    id: 'hammer', toy: 'hammer', name: 'ハンマー', gloss: 'ボスが台を叩く反撃', x: 360, y: 700, r: 80, pin: [430, 700], view: 640,
+    id: 'hammer', toy: 'hammer', name: 'ハンマー', gloss: '台を叩く大きな木づち', x: 360, y: 700, r: 80, pin: [430, 700], view: 640,
     what: 'ボスがいる間、ときどき赤い輪で知らせて 1 秒後に台を叩く。輪の中の球は大きく跳ね、跳ねた球には大きな GUM（COUNTER BONUS。輪のまん中ほど多い）。',
     demo: { x: 360, y: 640, vx: 0, vy: 0, kind: 'hammer' },
   },
