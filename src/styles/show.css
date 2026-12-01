@@ -343,7 +343,8 @@ html.calm .go-item { animation: none; opacity: 0; }
 .story.narr .st-box::before { background: var(--k-dots), var(--k-ink-2); border-color: var(--k-bone-0); box-shadow: var(--k-drop) var(--k-drop) 0 var(--k-ink-0); rotate: 0.4deg; }
 .st-who { position: absolute; left: 8px; top: -15px; padding: 3px 14px 4px 10px; font: 400 var(--k-t-m) / 1.1 var(--k-display); color: var(--k-bone-0); background: var(--k-blood-0); border: 3px solid var(--k-ink-0); box-shadow: 3px 3px 0 var(--k-ink-0); rotate: -3deg; }
 .st-who:empty { display: none; }
-.st-text { margin: 0; min-height: 3.3em; font: 400 calc(16px * var(--k-fs)) / 1.65 var(--k-body); }
+/* 改行は文節で（「閉まってか／ら」のような切れ方をしない。対応していないブラウザはふつうの折り返し） */
+.st-text { margin: 0; min-height: 3.3em; font: 400 calc(16px * var(--k-fs)) / 1.65 var(--k-body); word-break: auto-phrase; }
 .st-text:empty { display: none; }
 .st-next { position: absolute; right: 14px; bottom: 9px; width: 0; height: 0; font-size: 0; border-inline: 8px solid transparent; border-top: 11px solid var(--k-blood-0); animation: st-next 0.7s var(--k-out) infinite alternate; animation-play-state: var(--k-play); }
 .story.narr .st-next { border-top-color: var(--k-ticket-0); }

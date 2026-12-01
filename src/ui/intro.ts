@@ -61,7 +61,7 @@ export const INTRO_BEATS: Beat[] = [
   { sc: 'shop', who: 'ピエロ', text: 'ところで、お客さんの名前は？', ask: true },
   { sc: 'shop', who: 'ピエロ', text: '{name}、いい名前だ。……とっておきの一台があるんだ。奥へどうぞ。' },
   { sc: 'room', text: '窓のない暗い部屋に、古いピンボールが一台。かすれた看板に「Crazy Joker」の文字。' },
-  { sc: 'room', text: '――背後でドアが閉まった。……開かない。', fx: 'slam' },
+  { sc: 'room', text: '――背後で扉が閉まった。……開かない。', fx: 'slam' },
   { sc: 'table', soft: true, who: 'ピエロ', text: 'へへっ。ようこそ、Crazy Joker へ。遊び手を待ちすぎて、呪われちまったピンボールさ。', fx: 'clown' },
   { sc: 'table', who: 'ピエロ', text: '出たけりゃ、こいつで GUM を稼いで「入金口」に納めな。3 プレイで足りなけりゃ……全部こいつがいただく。' },
   { sc: 'table', who: 'ピエロ', text: '納めつづけりゃ、扉はいつか開くさ。……けど、こいつを昔みたいににぎやかにしてくれたら、もっといいもんを見せてやるよ、{name}。' },
@@ -75,7 +75,7 @@ export function openIntro(root: HTMLElement, save: Save, done: () => void): void
     fill: (t) => fillLine(t, { name: save.name }),
     ask(raw) { save.name = cleanName(raw); },
     askMax: NAME_MAX,
-    lastLabel: 'はじめる',
+    lastLabel: '台の前に立つ',
     skip: true,
     done() {
       if (!save.name) save.name = cleanName('');

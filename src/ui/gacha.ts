@@ -21,10 +21,25 @@ const esc = (s: string): string => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeA
 const SHAKES = [0, 1, 2, 2, 3, 3];
 /** 紙吹雪の数（★1〜★5） */
 const CONFETTI = [0, 8, 14, 22, 40, 64];
+/** 確定演出のピエロのひとこと：[口調の組][0 エピック・1 レジェンダリー]。口調はピエロの姿で変わる（clown-lines.ts と同じ性格） */
 const SURE_LINES = [
-  ['おっと、これは……！', '来るぞ、来るぞ！', '台がざわついてる……！'],
-  ['まさか……本物か！？', '見ろ、虹色だ！', 'こいつは伝説だぜ！'],
+  // ピエロ・エリートピエロ：小ばかにしていたのに、あわてる
+  [
+    ['……ちっ、運だけはいいじゃないか', 'へえ、まぐれでも光るもんは光るねえ', 'お、おい、台がざわついてる……'],
+    ['う、うそだろ！？ 虹色だって！？', 'ま、まさか本物……！？', 'こ、こいつは……伝説の色だ！'],
+  ],
+  // ウィズダムピエロ・アルルカン：見る目のある応援
+  [
+    ['おっと、これは……！', '来るぞ、来るぞ！', '台がざわついてる……！'],
+    ['まさか……本物か！？', '見ろ、虹色だ！', 'こいつは伝説だぜ！'],
+  ],
+  // ジョーカー：相棒と喜ぶ
+  [
+    ['来るぞ、相棒！', '懐かしい光だ……！', 'いい引きだ！ 台が笑ってる'],
+    ['見ろ相棒、虹色だ！', 'これが Crazy Joker の大当たりだ！', '伝説のお出ましだぜ！'],
+  ],
 ];
+const sureGroup = (tier: number): number => (tier >= 4 ? 2 : tier >= 2 ? 1 : 0);
 
 /** カプセルの色（★のカプセルはレアリティの色、系統のカプセルは系統の色） */
 export const capsuleColor = (c: Capsule): string => (c.kind === 'rar' ? RARITY_COLOR[c.r] : FAMILY_COLOR[c.fam]);
@@ -115,7 +130,7 @@ export function showGacha(root: HTMLElement, cap: Capsule, hero: Hero, o: GachaO
       timer = window.setTimeout(() => go(r >= 4 ? 'sure' : 'crack'), n * 380 + 200);
     } else if (p === 'sure') {
       // 確定演出：画面が光り、カプセルが金（エピック）・箔（レジェンダリー）に変わる。帯が横切り、ピエロがのぞく
-      const lines = SURE_LINES[r >= 5 ? 1 : 0];
+      const lines = SURE_LINES[sureGroup(o.tier)][r >= 5 ? 1 : 0];
       clownP.textContent = lines[Math.floor(Math.random() * lines.length)];
       sfx('shimmer');
       sfx('roar', { power: r >= 5 ? 0.9 : 0.6 });

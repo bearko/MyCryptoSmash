@@ -22,7 +22,7 @@
 }
 /* 半券の切り取り線 */
 .co-b::after { content: ''; position: absolute; top: 6px; bottom: 6px; right: 15px; border-right: 2px dashed rgba(11, 10, 16, 0.35); }
-.co-t { margin: 0; min-height: 1.5em; padding-right: 8px; font: 400 var(--k-t-m) / 1.5 var(--k-body); }
+.co-t { margin: 0; min-height: 1.5em; padding-right: 8px; font: 400 var(--k-t-m) / 1.5 var(--k-body); word-break: auto-phrase; }
 .co-t.typing::after { content: '▍'; animation: caret 0.5s steps(2) infinite; opacity: 0.6; }
 /* とばす：小さな札。触れる高さは 44px */
 .co-skip { display: flex; align-items: center; margin: 0 4px 0 auto; min-height: 44px; padding: 0 8px; border: 0; background: none; cursor: pointer; color: var(--k-ink); font: 400 var(--k-t-s) / 1 var(--k-body); }

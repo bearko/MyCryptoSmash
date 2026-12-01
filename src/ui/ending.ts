@@ -81,7 +81,7 @@ export function openFinalIntro(root: HTMLElement, save: Save, done: () => void):
   const beats: Beat[] = [
     { sc: 'jtable', who: 'ジョーカー', text: '……{name}。よくぞここまで、この Crazy Joker を育ててくれた。', fx: 'clown' },
     { sc: 'jtable', who: 'ジョーカー', text: `最後のショーを始めよう。俺の呪いがスリルほしさに呼んだ化け物ども――${FINAL_FLOORS.length} 体が、順に出てくる。` },
-    { sc: 'jtable', who: 'ジョーカー', text: `${FINAL_TIME} 秒で全部倒せば、扉を開けてやる。挑めるのは ${FINAL_TRIES} 回まで。ボスが替わるたびに、そのボスの掟がかかるぞ。` },
+    { sc: 'jtable', who: 'ジョーカー', text: `${FINAL_TIME} 秒、${FINAL_TRIES} 回まで。……化け物どもは、それぞれの掟を台に持ちこんでくるぞ。` },
     { sc: 'jtable', who: 'ジョーカー', text: '……おまえとなら勝てる。いくぞ、相棒。' },
   ];
   openStory(root, { cls: 'finale', scenes: SCENES, beats, fill: (t) => fillLine(t, { name: save.name }), lastLabel: 'ラストステージへ', done });
