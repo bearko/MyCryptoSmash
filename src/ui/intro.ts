@@ -64,7 +64,7 @@ export const INTRO_BEATS: Beat[] = [
   { sc: 'room', text: '――背後でドアが閉まった。……開かない。', fx: 'slam' },
   { sc: 'table', soft: true, who: 'ピエロ', text: 'へへっ。ようこそ、Crazy Joker へ。遊び手を待ちすぎて、呪われちまったピンボールさ。', fx: 'clown' },
   { sc: 'table', who: 'ピエロ', text: '出たけりゃ、こいつで GUM を稼いで「入金口」に納めな。3 プレイで足りなけりゃ……全部こいつがいただく。' },
-  { sc: 'table', who: 'ピエロ', text: '仕掛けを足して、こいつを昔みたいににぎやかにしてくれりゃ……出してやってもいいよ、{name}。' },
+  { sc: 'table', who: 'ピエロ', text: '納めつづけりゃ、扉はいつか開くさ。……けど、こいつを昔みたいににぎやかにしてくれたら、もっといいもんを見せてやるよ、{name}。' },
 ];
 
 export function openIntro(root: HTMLElement, save: Save, done: () => void): void {

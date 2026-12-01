@@ -19,7 +19,7 @@ import { callout, flash, initJoker, jokerCheer, setJokerTier } from './ui/callou
 import { showToyGet } from './ui/gimmick';
 import { openIntro } from './ui/intro';
 import { openTitle, type Title } from './ui/title';
-import { openChat, platformOn, setPlaying, startPlatform } from './ui/platform';
+import { openChat, platformOn, releasePlatform, setPlaying, startPlatform } from './ui/platform';
 import { version } from '../package.json';
 import { clownHush, clownSay, startTalk, talkHtml } from './ui/talk';
 import { NAME_MAX, cleanName, clownLine, finalLine, preScene, rewindLine, tutorialLine } from './game/clown-lines';
@@ -721,7 +721,8 @@ const home = initHome($('home'), save, {
 // ---------------------------------------------------------------- ホーム画面（開くたびに最初に出る。src/ui/title.ts）
 // つづきから → 台へ（前に閉じたときの続き：resume）。はじめる → 導入。はじめから → 2 回たしかめてセーブを全部消し、読みこみ直して導入へ。
 // 遊んでいる途中でも、設定の「ホームへ」で戻れる（プレイ中なら時間は止まる）。?go=1 でとばす（確かめ用）
-startPlatform();
+// はじめての人は、導入の場面が終わるまで共通基盤を始めない（来訪のアチーブメントの知らせが導入に重ならないように）
+startPlatform(!save.name);
 /** 「はじめから」で読みこみ直したあと（ホームを出さずに導入へ） */
 const RESTART_KEY = 'mycryptosmash.restart';
 let restarted = false;
@@ -761,7 +762,7 @@ function showTitle(): void {
 }
 /** 導入（名前をたずねる）。終わったら台へ */
 function startIntro(): void {
-  openIntro($('app'), save, () => { writeSave(save); home.show(1); resumed = true; });
+  openIntro($('app'), save, () => { writeSave(save); releasePlatform(); home.show(1); resumed = true; });
 }
 /** ホーム画面から台へ（はじめての 1 回は、前に閉じたときの続きを見る） */
 function enterGame(): void {

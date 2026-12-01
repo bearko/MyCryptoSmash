@@ -46,6 +46,32 @@ describe('共通基盤への窓口', () => {
     expect(p.platformOn()).toBe(true);
   });
 
+  it('はじめての人は、導入が終わるまで SDK を始めない（知らせが導入に重ならない）。終われば始め、ためた段も送る', async () => {
+    vi.resetModules();
+    const inits: Record<string, unknown>[] = [];
+    const sent: Sent[] = [];
+    g.window = {
+      addEventListener: () => undefined,
+      BearkoGames: {
+        init: (o: Record<string, unknown>) => { inits.push(o); return Promise.resolve({}); },
+        tutorialStep: (step: number, id: string) => { sent.push([step, id]); return Promise.resolve({}); },
+        chat: { open: () => undefined, setVisible: () => undefined },
+      },
+    };
+    const p = await import('../src/ui/platform');
+    p.startPlatform(true);
+    expect(inits.length).toBe(0);
+    expect(p.platformOn()).toBe(false);
+    p.trackTutorial(fresh());
+    expect(sent).toEqual([]);
+    p.releasePlatform();
+    expect(inits.length).toBe(1);
+    expect(p.platformOn()).toBe(true);
+    expect(sent).toEqual([[0, 'start']]);
+    p.releasePlatform();
+    expect(inits.length).toBe(1);
+  });
+
   it('プレイ中はチャットを隠し、終わると戻す（変わったときだけ）', async () => {
     const { p, shown } = await load('ok');
     p.setPlaying(true);

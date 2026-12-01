@@ -48,10 +48,12 @@ export function openRevival(root: HTMLElement, save: Save, done: () => void): vo
     { sc: 'rtable', text: '最後の仕掛けがはまった瞬間、Crazy Joker が大きく身ぶるいした。', fx: 'clown' },
     { sc: 'revive', text: '切れていた看板の管に、光が戻っていく。――CRAZY JOKER。', fx: 'clown' },
     { sc: 'jtable', who: 'ジョーカー', text: '……長い夢を見ていた。俺はジョーカー。Crazy Joker の看板の道化だ。', fx: 'cheer' },
+    { sc: 'jtable', who: 'ジョーカー', text: '……思い出したよ。おまえを閉じこめた呪いは、この台の思い出。……俺自身だったんだ。' },
     save.endless
       ? { sc: 'jtable', who: 'ジョーカー', text: 'ありがとうよ、{name}。……さあ、終わらないショーの続きだ。' }
       : { sc: 'jtable', who: 'ジョーカー', text: 'ありがとうよ、{name}。……ノルマを納めきったら、最後のショーだ。' },
   ];
+  // 呪いの正体（ユーザーの指定：A 案）：ここでジョーカーが、呪いは台の思い出＝自分自身だったと気づく。
   // 1 枚目：看板の R と K がまだ切れた台と、上がる前のアルルカン
   const scenes = { ...SCENES, rtable: `<i class="rm-floor"></i><i class="rm-halo"></i>${machine()}<i class="dust"></i>${clownAt(JOKER_TIER - 1)}` };
   openStory(root, { cls: 'revival', scenes, beats, fill: (t) => fillLine(t, { name: save.name }), lastLabel: '台へ', skip: seen, done: () => done() });
@@ -64,7 +66,7 @@ export function openRevival(root: HTMLElement, save: Save, done: () => void): vo
 export function openFinalChoice(root: HTMLElement, save: Save, done: (choice: 'final' | 'leave') => void): void {
   const beats: Beat[] = [
     { sc: 'jtable', who: 'ジョーカー', text: '……{name}。ノルマは全部納めた。扉はもう、開けられる。', fx: 'clown' },
-    { sc: 'jtable', who: 'ジョーカー', text: 'だが、呪いが呼んだ化け物どもを倒さなきゃ、Crazy Joker はまた呪われて、だれにも遊ばれずに朽ちていく。' },
+    { sc: 'jtable', who: 'ジョーカー', text: 'だが、俺の呪いが呼んだ化け物どもを倒さなきゃ、Crazy Joker はまた呪われて、だれにも遊ばれずに朽ちていく。' },
     { sc: 'jtable', who: 'ジョーカー', text: '出ていくか、残って最後のショーに挑むか。……おまえが決めろ、相棒。' },
   ];
   openStory(root, {
@@ -78,7 +80,7 @@ export function openFinalChoice(root: HTMLElement, save: Save, done: (choice: 'f
 export function openFinalIntro(root: HTMLElement, save: Save, done: () => void): void {
   const beats: Beat[] = [
     { sc: 'jtable', who: 'ジョーカー', text: '……{name}。よくぞここまで、この Crazy Joker を育ててくれた。', fx: 'clown' },
-    { sc: 'jtable', who: 'ジョーカー', text: `最後のショーを始めよう。呪いがスリルのために呼んだ化け物ども――${FINAL_FLOORS.length} 体が、順に出てくる。` },
+    { sc: 'jtable', who: 'ジョーカー', text: `最後のショーを始めよう。俺の呪いがスリルほしさに呼んだ化け物ども――${FINAL_FLOORS.length} 体が、順に出てくる。` },
     { sc: 'jtable', who: 'ジョーカー', text: `${FINAL_TIME} 秒で全部倒せば、扉を開けてやる。挑めるのは ${FINAL_TRIES} 回まで。ボスが替わるたびに、そのボスの掟がかかるぞ。` },
     { sc: 'jtable', who: 'ジョーカー', text: '……おまえとなら勝てる。いくぞ、相棒。' },
   ];
@@ -101,8 +103,8 @@ export function openEnding(root: HTMLElement, save: Save, done: () => void): voi
     { sc: 'past', who: 'ジョーカー', text: 'Crazy Joker はな、昔はどこの店にもあった人気のシリーズだ。子どもも大人も、台の前に行列を作ったもんさ。' },
     { sc: 'past', who: 'ジョーカー', text: '俺はその看板の道化。台の頭で、みんなの歓声を浴びて光っていた。' },
     { sc: 'empty', who: 'ジョーカー', text: 'だがピンボールのブームは去り、作った会社もつぶれた。壊れた仕掛けは直せず外され、台は一台、また一台と消えた。' },
-    { sc: 'empty', who: 'ジョーカー', text: 'この店もずいぶん前に閉まった。遊ばれないまま思い出だけが残って……気づけば、遊び手を呼ぶ呪いになっていた。' },
-    { sc: 'empty', who: 'ジョーカー', text: '呪いは、客が来ないのはスリルが足りないせいだと思いこんだ。' },
+    { sc: 'empty', who: 'ジョーカー', text: 'この店もずいぶん前に閉まった。遊ばれないまま思い出だけが残って……気づけば、その思い出が、遊び手を呼ぶ呪いになっていた。' },
+    { sc: 'empty', who: 'ジョーカー', text: '呪いは――俺は、客が来ないのはスリルが足りないせいだと思いこんだ。' },
     { sc: 'empty', who: 'ジョーカー', text: '仕掛けを取りあげて店で売り、化け物を呼び、ノルマで遊び手を追い立てた。' },
     { sc: 'jtable', who: 'ジョーカー', text: '……だが違った。足りなかったのはスリルじゃない。本気で遊んでくれる、だれかだったんだ。' },
     { sc: 'jtable', who: 'ジョーカー', text: '閉じこめて悪かったな。……もう一度だれかに、本気で遊んでほしかったんだ。' },

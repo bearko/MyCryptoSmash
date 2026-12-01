@@ -33,6 +33,7 @@ BearkoGames.init({ game: 'smash', version, chat: { layout: 'float', button: fals
 ```
 
 - `version` は `package.json` の版
+- **はじめての人は導入のあとで始める**：名前のないセーブ（はじめて開いた・はじめから）は、導入の場面が終わるまで `init` を呼ばない（`startPlatform(true)` → 導入の終わりに `releasePlatform()`。そのあいだのチュートリアルの段はためておき、始めたときに送る）。来訪のアチーブメントなどの知らせが導入の暗い部屋に重なったため（2026-12-01 の点検）。2 回目からの人は、開いたときにすぐ始める
 
 ## 全体チャット
 

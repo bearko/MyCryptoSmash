@@ -10,6 +10,11 @@
 .co-art { position: relative; width: 54px; height: 54px; display: grid; place-items: center; }
 .co-art img { position: relative; width: 54px; height: 54px; image-rendering: pixelated; animation: co-bob 1.7s var(--k-snap) infinite alternate; animation-play-state: var(--k-play); }
 @keyframes co-bob { to { translate: 0 -4px; rotate: 4deg; } }
+/* 右上の実況のピエロが見えている間：吹き出しに絵を出さず（ピエロは画面に 1 体だけ）、右上のピエロがしゃべる */
+.coach.via-joker, .coach.via-joker.top { grid-template-columns: 1fr; }
+.coach.via-joker .co-art { display: none; }
+.joker.coaching { animation: jkTalk 0.22s ease-in-out infinite alternate; }
+.joker.coaching .jk-mic { animation: jkMic 0.3s ease-out infinite; }
 /* 破れたチケット：左にしっぽ、右は破れ目 */
 .co-b {
   position: relative; padding: 9px 16px 2px 22px; color: var(--k-ink); background: var(--k-dots-ink), var(--k-bone-0); rotate: -1deg;

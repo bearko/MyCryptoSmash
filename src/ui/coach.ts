@@ -3,6 +3,8 @@
 // - どこを光らせるかは main.ts の tutorialTick が、いまの画面とチュートリアルの状態（quota.ts の tutorialState）から決めて set を呼ぶ
 // - 吹き出し・枠・指は body の直下に置く（PC の左右の列・RESULT・見本の画面の上にも重ねられるように）。毎コマ、光らせる要素の位置に合わせる
 // - 位置は translate で決める（transform で決めると、枠がふくらむ scale の動きが位置まで拡大して、画面の下ほど枠がずれる）
+// - ピエロは画面に 1 体だけ：右上の実況のピエロ（callout.ts の .joker）が見えている間は、吹き出しの絵を消し、右上のピエロがしゃべる（.coaching）。
+//   見えていない画面（ショップ・RESULT など）だけ、吹き出しにピエロの絵を出す
 
 import './coach.css';
 import { sfx } from '../core/audio';
@@ -32,6 +34,14 @@ const shown = (el: HTMLElement | null): el is HTMLElement => {
   const r = el.getBoundingClientRect();
   return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden';
 };
+/** 画面の中に見えている要素か（3 画面の横並びで、となりの画面にあるものは見えていない） */
+const onScreen = (el: HTMLElement | null): el is HTMLElement => {
+  if (!shown(el)) return false;
+  const r = el.getBoundingClientRect();
+  return r.right > 0 && r.bottom > 0 && r.left < window.innerWidth && r.top < window.innerHeight;
+};
+/** 右上の実況のピエロ */
+const jokerEl = (): HTMLElement | null => document.querySelector<HTMLElement>('.joker');
 
 const HAND = `<svg viewBox="0 0 48 56" width="44" height="52" aria-hidden="true"><path fill="#f4efe4" stroke="#0b0a10" stroke-width="3.5" stroke-linejoin="round"
   d="M17 6c0-3 5-3 5 0v18l2-1V12c0-3 5-3 5 0v12l2-.5V15c0-3 5-3 5 0v10l1.5-.3V20c0-3 5-3 5 0v14c0 10-6 18-15 18h-3c-6 0-9-3-12-8L5 34c-2-3 2-6 5-3l7 7z"/></svg>`;
@@ -101,6 +111,11 @@ export function initCoach(o: { skip(): void }): Coach {
       ring.hidden = true;
       hand.hidden = true;
     }
+    // ピエロは 1 体だけ：右上のピエロが見えていれば、そちらがしゃべる
+    const jk = jokerEl();
+    const via = onScreen(jk);
+    box.classList.toggle('via-joker', via);
+    jk?.classList.toggle('coaching', via && !box.hidden && !box.classList.contains('out'));
     const top = cur.place === 'top';
     box.classList.toggle('top', top);
     document.documentElement.classList.toggle('coach-top', top && !box.hidden && !box.classList.contains('out'));
@@ -138,6 +153,7 @@ export function initCoach(o: { skip(): void }): Coach {
         if (!cur) return;
         cur = null;
         document.documentElement.classList.remove('coach-top');
+        jokerEl()?.classList.remove('coaching');
         box.hidden = true;
         ring.hidden = true;
         hand.hidden = true;

@@ -41,10 +41,18 @@ function guard<T>(what: string, run: (api: Sdk) => T): T | undefined {
   }
 }
 
-/** 起動のときに 1 回だけ呼ぶ。SDK は defer の script なので、まだ無ければページを読み終えたときにもう一度見る */
-export function startPlatform(): void {
-  const begin = (): void => {
-    if (ready || !found()) return;
+let held = false;
+let begin: () => void = () => undefined;
+
+/**
+ * 起動のときに 1 回だけ呼ぶ。SDK は defer の script なので、まだ無ければページを読み終えたときにもう一度見る。
+ * hold：はじめての人（名前のないセーブ）は、導入の場面が終わるまで SDK を始めない。
+ * SDK の知らせ（来訪のアチーブメントなど）が導入の暗い部屋に重ならないように（releasePlatform で始める）
+ */
+export function startPlatform(hold = false): void {
+  held = hold;
+  begin = (): void => {
+    if (ready || held || !found()) return;
     ready = true;
     // チャット：台が画面いっぱいなので、PC の右のドックも右下の 💬 も出さない。ホーム画面と設定の「チャット」から開く。
     // 知らせ（アチーブメントなど）は上に出す（下は打ち出しの手元とフッター）。来訪の数（presence）は止めない
@@ -55,11 +63,22 @@ export function startPlatform(): void {
   };
   try {
     begin();
-    if (!ready && typeof window !== 'undefined') window.addEventListener('load', begin, { once: true });
+    if (!ready && typeof window !== 'undefined') window.addEventListener('load', () => begin(), { once: true });
     // チュートリアルの段は、セーブするたびにセーブの中身から判定して送る
     onCommit(trackTutorial);
   } catch (err) {
     console.warn('[platform] start', err);
+  }
+}
+
+/** 導入の場面が終わった：待たせていた SDK を始める（hold で始めたときだけ効く） */
+export function releasePlatform(): void {
+  if (!held) return;
+  held = false;
+  try {
+    begin();
+  } catch (err) {
+    console.warn('[platform] release', err);
   }
 }
 
